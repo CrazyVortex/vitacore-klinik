@@ -47,6 +47,24 @@ body {
     font-weight: 800;
 }
 
+.vc-brand-logo {
+    height: 38px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.vc-auth-logo {
+    height: 54px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
 .vc-nav-link {
     color: var(--vc-muted);
     font-weight: 500;

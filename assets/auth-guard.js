@@ -90,17 +90,10 @@
                     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
                 }
                 .vc-notice-icon {
-                    width: 56px;
-                    height: 56px;
                     margin: 0 auto 16px;
-                    border-radius: 16px;
-                    background: linear-gradient(135deg, #e6f4f1 0%, #e0f2fe 100%);
-                    color: #0f766e;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 1.5rem;
-                    font-weight: 700;
                 }
                 .vc-notice-primary-btn {
                     background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
@@ -125,7 +118,9 @@
         anaAlan.innerHTML = `
             <div class="vc-notice-wrapper">
                 <div class="vc-notice-card">
-                    <div class="vc-notice-icon">VC</div>
+                    <div class="vc-notice-icon">
+                        <img src="../assets/logo.png" alt="VitaCore Klinik Logo" class="vc-auth-logo">
+                    </div>
                     <h2 class="h5 fw-bold mb-2" style="color: #0f172a;">${baslik}</h2>
                     <p class="text-muted small mb-4" style="line-height: 1.6;">${mesaj}</p>
                     <div class="d-flex flex-wrap justify-content-center gap-2">

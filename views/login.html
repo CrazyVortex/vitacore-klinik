@@ -60,19 +60,12 @@
             flex-direction: column;
             justify-content: space-between;
         }
-        .vc-title-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 0.92rem;
-            letter-spacing: 0.4px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+        .vc-login-logo {
+            height: 52px;
+            width: auto;
+            max-width: 170px;
+            object-fit: contain;
+            display: block;
             flex-shrink: 0;
         }
         .vc-role-card {
@@ -177,8 +170,8 @@
         <!-- Sağ Giriş Formu -->
         <div class="col-lg-7">
             <div class="p-4 p-md-5 pe-md-5">
-                <div class="d-flex align-items-center gap-2 pe-4 mb-1">
-                    <span class="vc-title-logo" aria-hidden="true">VC</span>
+                <div class="d-flex align-items-center gap-3 pe-4 mb-1">
+                    <img src="../assets/logo.png" alt="VitaCore Klinik Logo" class="vc-login-logo">
                     <h2 class="h4 fw-bold mb-0">Sisteme Giriş Yap</h2>
                 </div>
                 <p id="rolAciklamaMetni" class="text-muted small mb-4">
@@ -278,8 +271,8 @@
                         <button type="button" id="sifremiUnuttumKapatBtn" class="btn-close small"></button>
                     </div>
                     <p class="text-muted mb-2" style="font-size: 0.8rem; line-height: 1.45;">
-                        1. Kullanıcı adınızı (veya hasta için T.C. / kayıtlı bilginizi) girin.<br>
-                        2. Doğrulama talebi oluşturun veya sistem yönetimiyle iletişime geçerek yeni şifre tanımlayın.
+1. Kullanıcı adınızı (veya hasta için T.C. / kayıtlı bilginizi) girin.<br>
+2. Doğrulama talebi oluşturun veya sistem yönetimiyle iletişime geçerek yeni şifre tanımlayın.
                     </p>
                     <div class="input-group input-group-sm mb-2">
                         <input type="text" id="kurtarmaBilgi" class="form-control" placeholder="Kullanıcı adı veya T.C. / e-posta">
