@@ -30,7 +30,8 @@
                               url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=80');
         }
         .vc-doctor-avatar {
-            height: 155px;
+            aspect-ratio: 3 / 4;
+            width: 100%;
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -81,6 +82,7 @@
                 <li class="nav-item"><a class="vc-nav-link" href="hastalar.html">Hastalar</a></li>
                 <li class="nav-item"><a class="vc-nav-link" href="randevular.html">Randevular</a></li>
                 <li class="nav-item"><a class="vc-nav-link" href="muayene.html">Muayene</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="tahliller.html">Tahliller</a></li>
                 <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
             </ul>
             <div class="d-flex align-items-center gap-2">
@@ -198,7 +200,7 @@
         </div>
     </div>
 
-    <!-- Hekim Kadromuz Bölümü -->
+    <!-- Hekim Kadromuz Bölümü (4 Doktor, Dikey Görseller) -->
     <section class="vc-card p-4 mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
@@ -209,51 +211,67 @@
         </div>
 
         <div class="row g-3">
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100 bg-white">
+            <div class="col-sm-6 col-xl-3">
+                <div class="border rounded-3 p-3 h-100 bg-white d-flex flex-column">
                     <div class="vc-doctor-avatar mb-3" style="background:#e6f4f1;">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&h=933&q=80"
                              alt="Uzm. Dr. Elif Kaya"
                              class="w-100 h-100 rounded-3"
-                             style="object-fit:cover;object-position:top;"
+                             style="object-fit:cover;object-position:top center;"
                              onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-success\'>Uzm. Dr. Elif Kaya</span>';">
                     </div>
-                    <span class="badge text-bg-light border mb-1">Dahiliye</span>
+                    <span class="badge text-bg-light border align-self-start mb-1">Dahiliye</span>
                     <h3 class="h6 fw-bold mb-1">Uzm. Dr. Elif Kaya</h3>
-                    <p class="small text-muted mb-2">İç hastalıkları, genel sağlık kontrolü, metabolik değerlendirme ve kronik takip.</p>
-                    <a href="randevular.html" class="btn btn-sm btn-outline-success">Randevu Al</a>
+                    <p class="small text-muted mb-3 flex-grow-1">İç hastalıkları, genel sağlık kontrolü, metabolik değerlendirme ve kronik takip.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-success align-self-start">Randevu Al</a>
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100 bg-white">
+            <div class="col-sm-6 col-xl-3">
+                <div class="border rounded-3 p-3 h-100 bg-white d-flex flex-column">
                     <div class="vc-doctor-avatar mb-3" style="background:#e0f2fe;">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+                        <img src="../assets/doktor-kerem.png"
                              alt="Doç. Dr. Kerem Demir"
                              class="w-100 h-100 rounded-3"
-                             style="object-fit:cover;object-position:top;"
+                             style="object-fit:cover;object-position:top center;"
                              onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-primary\'>Doç. Dr. Kerem Demir</span>';">
                     </div>
-                    <span class="badge text-bg-light border mb-1">Kardiyoloji</span>
+                    <span class="badge text-bg-light border align-self-start mb-1">Kardiyoloji</span>
                     <h3 class="h6 fw-bold mb-1">Doç. Dr. Kerem Demir</h3>
-                    <p class="small text-muted mb-2">Kalp ve damar sağlığı, tansiyon izlemi, ritim kontrolü ve önleyici kardiyoloji.</p>
-                    <a href="randevular.html" class="btn btn-sm btn-outline-primary">Randevu Al</a>
+                    <p class="small text-muted mb-3 flex-grow-1">Kalp ve damar sağlığı, tansiyon izlemi, ritim kontrolü ve önleyici kardiyoloji.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-primary align-self-start">Randevu Al</a>
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="border rounded-3 p-3 h-100 bg-white">
+            <div class="col-sm-6 col-xl-3">
+                <div class="border rounded-3 p-3 h-100 bg-white d-flex flex-column">
                     <div class="vc-doctor-avatar mb-3" style="background:#fef3c7;">
-                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=600&q=80"
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&h=933&q=80"
                              alt="Op. Dr. Selin Arslan"
                              class="w-100 h-100 rounded-3"
-                             style="object-fit:cover;object-position:top;"
+                             style="object-fit:cover;object-position:top center;"
                              onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-warning\'>Op. Dr. Selin Arslan</span>';">
                     </div>
-                    <span class="badge text-bg-light border mb-1">Göz Hastalıkları</span>
+                    <span class="badge text-bg-light border align-self-start mb-1">Göz Hastalıkları</span>
                     <h3 class="h6 fw-bold mb-1">Op. Dr. Selin Arslan</h3>
-                    <p class="small text-muted mb-2">Göz sağlığı muayenesi, görme keskinliği kontrolü ve düzenli göz taramaları.</p>
-                    <a href="randevular.html" class="btn btn-sm btn-outline-secondary">Randevu Al</a>
+                    <p class="small text-muted mb-3 flex-grow-1">Göz sağlığı muayenesi, görme keskinliği kontrolü ve düzenli göz taramaları.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-secondary align-self-start">Randevu Al</a>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+                <div class="border rounded-3 p-3 h-100 bg-white d-flex flex-column">
+                    <div class="vc-doctor-avatar mb-3" style="background:#ecfdf5;">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=700&h=933&q=80"
+                             alt="Uzm. Dr. Mert Yıldız"
+                             class="w-100 h-100 rounded-3"
+                             style="object-fit:cover;object-position:top center;"
+                             onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-success\'>Uzm. Dr. Mert Yıldız</span>';">
+                    </div>
+                    <span class="badge text-bg-light border align-self-start mb-1">Çocuk Sağlığı</span>
+                    <h3 class="h6 fw-bold mb-1">Uzm. Dr. Mert Yıldız</h3>
+                    <p class="small text-muted mb-3 flex-grow-1">Çocuk sağlığı ve hastalıkları, gelişim takibi ve koruyucu sağlık danışmanlığı.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-success align-self-start">Randevu Al</a>
                 </div>
             </div>
         </div>
@@ -340,7 +358,7 @@
             <div class="col-md-4">
                 <div class="border rounded-3 p-3 h-100 bg-white">
                     <div class="vc-media-thumb mb-3">
-                        <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2a151?auto=format&fit=crop&w=800&q=80"
+                        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80"
                              alt="Hipertansiyon ve Kalp Damar Sağlığı"
                              onerror="this.style.display='none';">
                     </div>
@@ -443,7 +461,7 @@
             <div class="col-md-4">
                 <div class="border rounded-3 p-3 h-100 bg-white">
                     <div class="vc-media-thumb mb-3">
-                        <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=800&q=80"
+                        <img src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=800&q=80"
                              alt="Vitamin Takviyeleri ve Destek Ürünleri"
                              onerror="this.style.display='none';">
                     </div>

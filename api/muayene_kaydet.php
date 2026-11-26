@@ -33,7 +33,7 @@ if ($randevuId <= 0 || $sikayet === '' || $tani === '') {
 }
 
 try {
-    $stmtRandevu = $pdo->prepare("SELECT id, hasta_id, durum FROM randevular WHERE id = :id LIMIT 1");
+    $stmtRandevu = $pdo->prepare("SELECT id, hasta_id, doktor_id, durum FROM randevular WHERE id = :id LIMIT 1");
     $stmtRandevu->execute([':id' => $randevuId]);
     $randevu = $stmtRandevu->fetch();
 
@@ -50,11 +50,13 @@ try {
     $pdo->beginTransaction();
 
     $stmtInsert = $pdo->prepare("
-        INSERT INTO muayeneler (randevu_id, sikayet, tani, recete)
-        VALUES (:randevu_id, :sikayet, :tani, :recete)
+        INSERT INTO muayeneler (randevu_id, hasta_id, doktor_id, sikayet, tani, recete)
+        VALUES (:randevu_id, :hasta_id, :doktor_id, :sikayet, :tani, :recete)
     ");
     $stmtInsert->execute([
         ':randevu_id' => $randevuId,
+        ':hasta_id'   => (int)$randevu['hasta_id'],
+        ':doktor_id'  => (int)$randevu['doktor_id'],
         ':sikayet'    => $sikayet,
         ':tani'       => $tani,
         ':recete'     => $recete !== '' ? $recete : null,
@@ -78,6 +80,7 @@ try {
             'muayene_id' => $muayeneId,
             'randevu_id' => $randevuId,
             'hasta_id'   => (int)$randevu['hasta_id'],
+            'doktor_id'  => (int)$randevu['doktor_id'],
             'durum'      => 'tamamlandi'
         ]
     ], JSON_UNESCAPED_UNICODE);

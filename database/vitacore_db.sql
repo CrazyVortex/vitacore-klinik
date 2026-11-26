@@ -148,3 +148,31 @@ INSERT INTO `randevular` (`hasta_id`, `doktor_id`, `randevu_tarihi`, `randevu_sa
 -- Örnek Geçmiş Muayene
 INSERT INTO `muayeneler` (`randevu_id`, `hasta_id`, `doktor_id`, `sikayet`, `tani`, `recete`) VALUES
 (1, 1, 1, 'Halsizlik ve mevsimsel yorgunluk', 'D Vitamini Eksikliği', 'Kolekalsiferol damla - haftada 1');
+
+USE `vitacore_db`;
+
+CREATE TABLE IF NOT EXISTS `tahliller` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `hasta_id` INT UNSIGNED NOT NULL,
+  `doktor_id` INT UNSIGNED DEFAULT NULL,
+  `tahlil_adi` VARCHAR(150) NOT NULL,
+  `sonuc_degeri` VARCHAR(100) NOT NULL,
+  `referans_araligi` VARCHAR(100) DEFAULT NULL,
+  `durum` ENUM('Normal', 'Yüksek', 'Düşük', 'Beklemede') NOT NULL DEFAULT 'Normal',
+  `notlar` VARCHAR(255) DEFAULT NULL,
+  `tarih` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_tahlil_hasta` (`hasta_id`),
+  KEY `idx_tahlil_doktor` (`doktor_id`),
+  CONSTRAINT `fk_tahlil_hasta`
+    FOREIGN KEY (`hasta_id`) REFERENCES `hastalar` (`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_tahlil_doktor`
+    FOREIGN KEY (`doktor_id`) REFERENCES `doktorlar` (`id`)
+    ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `tahliller` (`hasta_id`, `doktor_id`, `tahlil_adi`, `sonuc_degeri`, `referans_araligi`, `durum`, `notlar`) VALUES
+(1, 1, 'Tam Kan Sayımı (Hemogram)', '13.8 g/dL', '12.0 - 16.0 g/dL', 'Normal', 'Genel değerler uyumlu.'),
+(1, 1, '25-OH Vitamin D', '16 ng/mL', '30 - 100 ng/mL', 'Düşük', 'Takviye planı hekimle değerlendirilmeli.'),
+(2, 2, 'Açlık Kan Şekeri', '118 mg/dL', '70 - 100 mg/dL', 'Yüksek', 'Açlık kontrolü ve kardiyoloji takibi önerilir.');

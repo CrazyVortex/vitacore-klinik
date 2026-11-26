@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCore Klinik | Tahlil Sonuçları</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .vc-sonuc-normal {
+            color: #15803d;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .vc-sonuc-dusuk {
+            color: #b45309;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .vc-sonuc-yuksek {
+            color: #b91c1c;
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .vc-sonuc-kritik {
+            color: #ffffff;
+            background: #991b1b;
+            border: 1px solid #7f1d1d;
+            padding: 3px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .vc-satir-yuksek {
+            background-color: #fff5f5 !important;
+        }
+        .vc-satir-dusuk {
+            background-color: #fffbeb !important;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg vc-navbar">
+    <div class="container-fluid px-4">
+        <a class="vc-brand-mark" href="index.html">
+            <img src="../assets/logo.png" alt="VitaCore Klinik Logo" class="vc-brand-logo">
+            <span>VitaCore Klinik</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vcNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="vcNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
+                <li class="nav-item"><a class="vc-nav-link" href="dashboard.html">Genel Panel</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="hastalar.html">Hastalar</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="randevular.html">Randevular</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="muayene.html">Muayene</a></li>
+                <li class="nav-item"><a class="vc-nav-link active" href="tahliller.html">Tahliller</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span id="aktifKullaniciRozet" class="badge rounded-pill text-bg-light border px-3 py-2">Misafir / Oturum Açılmadı</span>
+                <a href="login.html" id="girisCikisBtn" class="btn btn-sm btn-outline-secondary">Giriş / Çıkış</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Tahlil Sonuçları</h1>
+            <p class="text-muted mb-0" id="sayfaAciklama">Laboratuvar tetkik sonuçları ve hasta erişim görünümü</p>
+        </div>
+        <span id="yetkiBilgiRozet" class="badge text-bg-light border px-3 py-2">Yetki Kontrol Ediliyor</span>
+    </div>
+
+    <div id="mesajKutusu" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- Sol / Üst: Yetkili Personel İçin Yeni Tahlil Ekleme Formu -->
+        <div class="col-lg-4" id="tahlilEklePanel">
+            <div class="vc-card p-4">
+                <h2 class="h5 fw-bold mb-1">Yeni Tahlil Sonucu Gir</h2>
+                <p class="text-muted small mb-3">Kaydedilen tahlil sonuçları değiştirilemez ve silinemez.</p>
+
+                <form id="tahlilForm">
+                    <div class="mb-3">
+                        <label for="hastaSec" class="form-label small fw-semibold">Hasta Seçin *</label>
+                        <select id="hastaSec" class="form-select" required>
+                            <option value="">Hasta seçiniz...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="doktorSec" class="form-label small fw-semibold">İlgili Hekim</label>
+                        <select id="doktorSec" class="form-select">
+                            <option value="">Hekim seçiniz (opsiyonel)...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tahlilAdi" class="form-label small fw-semibold">Tahlil Adı *</label>
+                        <input type="text" id="tahlilAdi" class="form-control" placeholder="Örn: Tam Kan Sayımı, D Vitamini" required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="sonucDegeri" class="form-label small fw-semibold">Sonuç Değeri *</label>
+                            <input type="text" id="sonucDegeri" class="form-control" placeholder="Örn: 14.2 g/dL" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="referansAraligi" class="form-label small fw-semibold">Referans Aralığı</label>
+                            <input type="text" id="referansAraligi" class="form-control" placeholder="Örn: 12 - 16 g/dL">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="durumSec" class="form-label small fw-semibold">Durum</label>
+                        <select id="durumSec" class="form-select">
+                            <option value="Normal" selected>Normal</option>
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Düşük">Düşük</option>
+                        </select>
+                        <div id="sinirOnizleme" class="form-text small"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="notlarInput" class="form-label small fw-semibold">Açıklama / Not</label>
+                        <textarea id="notlarInput" class="form-control" rows="2" placeholder="Kısa değerlendirme notu..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold" style="background:#0f766e;border-color:#0f766e;">
+                        Tahlil Sonucunu Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sağ / Ana Alan: Tahlil Sonuçları Listesi -->
+        <div class="col-lg-8" id="tahlilListePanel">
+            <div class="vc-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h2 class="h5 fw-bold mb-0" id="listeBaslik">Kayıtlı Tahlil Sonuçları</h2>
+                        <small class="text-muted" id="listeAltBaslik">Salt-okunur tetkik kayıtları • Referans dışı değerler renkle vurgulanır</small>
+                    </div>
+                    <div id="filtreHastaAlani" class="d-flex align-items-center gap-2">
+                        <label for="filtreHastaSec" class="small text-muted mb-0">Hasta Filtresi:</label>
+                        <select id="filtreHastaSec" class="form-select form-select-sm" style="width:220px;">
+                            <option value="">Tüm Hastalar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Hasta</th>
+                                <th>Tahlil</th>
+                                <th>Sonuç</th>
+                                <th>Referans</th>
+                                <th>Durum</th>
+                                <th>Hekim</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tahlillerTabloBody">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const rawUser = localStorage.getItem('vitacore_user');
+let kullanici = null;
+try {
+    kullanici = rawUser ? JSON.parse(rawUser) : null;
+} catch {
+    kullanici = null;
+}
+
+const rozet = document.getElementById('aktifKullaniciRozet');
+const girisBtn = document.getElementById('girisCikisBtn');
+if (kullanici) {
+    rozet.textContent = `${kullanici.ad_soyad || kullanici.kullanici_adi} (${kullanici.rol})`;
+    girisBtn.textContent = 'Çıkış Yap';
+    girisBtn.href = 'login.html';
+    girisBtn.onclick = () => localStorage.removeItem('vitacore_user');
+}
+
+const rol = (kullanici && kullanici.rol) ? String(kullanici.rol).toLowerCase() : 'misafir';
+const yetkiliMi = ['doktor', 'admin', 'danisma'].includes(rol);
+const hastaMi = rol === 'hasta';
+
+const eklePanel = document.getElementById('tahlilEklePanel');
+const listePanel = document.getElementById('tahlilListePanel');
+const filtreAlani = document.getElementById('filtreHastaAlani');
+const yetkiRozet = document.getElementById('yetkiBilgiRozet');
+const sayfaAciklama = document.getElementById('sayfaAciklama');
+const listeBaslik = document.getElementById('listeBaslik');
+const sonucInput = document.getElementById('sonucDegeri');
+const referansInput = document.getElementById('referansAraligi');
+const durumSec = document.getElementById('durumSec');
+const sinirOnizleme = document.getElementById('sinirOnizleme');
+
+function mesajGoster(tip, metin) {
+    const kutu = document.getElementById('mesajKutusu');
+    kutu.className = `alert alert-${tip}`;
+    kutu.textContent = metin;
+    kutu.classList.remove('d-none');
+}
+
+function ilkSayiyiCikar(metin) {
+    if (!metin) return null;
+    const eslesme = String(metin).replace(',', '.').match(/-?\d+(\.\d+)?/);
+    return eslesme ? parseFloat(eslesme[0]) : null;
+}
+
+function referansSinirlariCikar(referansMetni) {
+    if (!referansMetni) return null;
+    const temiz = String(referansMetni).replace(',', '.');
+    const sayilar = temiz.match(/-?\d+(\.\d+)?/g);
+    if (!sayilar || sayilar.length < 2) return null;
+    const min = parseFloat(sayilar[0]);
+    const max = parseFloat(sayilar[1]);
+    if (Number.isNaN(min) || Number.isNaN(max)) return null;
+    return { min: Math.min(min, max), max: Math.max(min, max) };
+}
+
+function sinirAnaliziYap(sonucDegeri, referansAraligi, kayitliDurum = '') {
+    const deger = ilkSayiyiCikar(sonucDegeri);
+    const sinir = referansSinirlariCikar(referansAraligi);
+
+    if (deger !== null && sinir) {
+        const genislik = Math.max(sinir.max - sinir.min, 0.0001);
+        if (deger > sinir.max) {
+            const asimOrani = (deger - sinir.max) / genislik;
+            return {
+                durum: 'Yüksek',
+                kritik: asimOrani >= 0.35,
+                etiket: asimOrani >= 0.35 ? 'Çok Yüksek' : 'Yüksek'
+            };
+        }
+        if (deger < sinir.min) {
+            const sapmaOrani = (sinir.min - deger) / genislik;
+            return {
+                durum: 'Düşük',
+                kritik: sapmaOrani >= 0.35,
+                etiket: sapmaOrani >= 0.35 ? 'Çok Düşük' : 'Düşük'
+            };
+        }
+        return {
+            durum: 'Normal',
+            kritik: false,
+            etiket: 'Normal'
+        };
+    }
+
+    const d = (kayitliDurum || 'Normal').trim();
+    const normDurum = ['Normal', 'Yüksek', 'Düşük'].includes(d) ? d : 'Normal';
+    return {
+        durum: normDurum,
+        kritik: false,
+        etiket: normDurum
+    };
+}
+
+function formDurumunuOtomatikGuncelle() {
+    const analiz = sinirAnaliziYap(sonucInput.value, referansInput.value, durumSec.value);
+    const deger = ilkSayiyiCikar(sonucInput.value);
+    const sinir = referansSinirlariCikar(referansInput.value);
+
+    if (deger !== null && sinir) {
+        durumSec.value = analiz.durum;
+        if (analiz.durum === 'Normal') {
+            sinirOnizleme.innerHTML = `<span class="text-success fw-semibold">Referans aralığında (${sinir.min} – ${sinir.max}) • Normal</span>`;
+        } else {
+            const renkSinifi = analiz.kritik ? 'text-danger fw-bold' : (analiz.durum === 'Yüksek' ? 'text-danger fw-semibold' : 'text-warning fw-semibold');
+            sinirOnizleme.innerHTML = `<span class="${renkSinifi}">Referans dışı (${sinir.min} – ${sinir.max}) → ${analiz.etiket}</span>`;
+        }
+    } else {
+        sinirOnizleme.textContent = '';
+    }
+}
+
+sonucInput.addEventListener('input', formDurumunuOtomatikGuncelle);
+referansInput.addEventListener('input', formDurumunuOtomatikGuncelle);
+
+if (hastaMi) {
+    eklePanel.classList.add('d-none');
+    filtreAlani.classList.add('d-none');
+    listePanel.className = 'col-12';
+    yetkiRozet.textContent = 'Hasta Görünümü • Sadece Kendi Tahlilleriniz (Salt Okunur)';
+    sayfaAciklama.textContent = 'Kendi tahlil sonuçlarınızı görüntüleyebilirsiniz; kayıtlar üzerinde değişiklik yapılamaz.';
+    listeBaslik.textContent = 'Kendi Tahlil Sonuçlarım';
+} else if (yetkiliMi) {
+    yetkiRozet.textContent = `Yetkili Erişim (${rol.toUpperCase()}) • Görüntüleme ve Yeni Kayıt`;
+    sayfaAciklama.textContent = 'İstediğiniz hastanın tahlillerini inceleyebilir ve yeni tahlil sonucu girebilirsiniz.';
+} else {
+    eklePanel.classList.add('d-none');
+    filtreAlani.classList.add('d-none');
+    listePanel.className = 'col-12';
+    yetkiRozet.textContent = 'Oturum Gerekli';
+    mesajGoster('warning', 'Tahlil sonuçlarını görüntülemek için lütfen sistemden giriş yapın.');
+}
+
+function sonucVeDurumGorunumu(item) {
+    const analiz = sinirAnaliziYap(item.sonuc_degeri, item.referans_araligi, item.durum);
+
+    let sonucSinif = 'vc-sonuc-normal';
+    let rozetHtml = '<span class="badge text-bg-success">Normal</span>';
+
+    if (analiz.durum === 'Yüksek') {
+        sonucSinif = analiz.kritik ? 'vc-sonuc-kritik' : 'vc-sonuc-yuksek';
+        rozetHtml = analiz.kritik
+            ? '<span class="badge" style="background:#991b1b;color:#fff;">Çok Yüksek</span>'
+            : '<span class="badge text-bg-danger">Yüksek</span>';
+    } else if (analiz.durum === 'Düşük') {
+        sonucSinif = analiz.kritik ? 'vc-sonuc-kritik' : 'vc-sonuc-dusuk';
+        rozetHtml = analiz.kritik
+            ? '<span class="badge" style="background:#991b1b;color:#fff;">Çok Düşük</span>'
+            : '<span class="badge text-bg-warning text-dark">Düşük</span>';
+    }
+
+    const satirSinif = analiz.durum === 'Yüksek'
+        ? 'vc-satir-yuksek'
+        : (analiz.durum === 'Düşük' ? 'vc-satir-dusuk' : '');
+
+    return {
+        satirSinif,
+        sonucHtml: `<span class="fw-bold ${sonucSinif}">${item.sonuc_degeri}</span>`,
+        rozetHtml
+    };
+}
+
+async function hastalariVeDoktorlariYukle() {
+    if (!yetkiliMi) return;
+    try {
+        const resH = await fetch('../api/hasta_listele.php');
+        const dataH = await resH.json();
+        const hastalar = (dataH && dataH.data && Array.isArray(dataH.data.hastalar))
+            ? dataH.data.hastalar
+            : (Array.isArray(dataH.data) ? dataH.data : []);
+
+        const hastaSec = document.getElementById('hastaSec');
+        const filtreSec = document.getElementById('filtreHastaSec');
+
+        hastalar.forEach(h => {
+            const adSoyad = `${h.ad || ''} ${h.soyad || ''}`.trim();
+            const tc = h.tc_no ? ` (${h.tc_no})` : '';
+            const opt1 = new Option(`${adSoyad}${tc}`, h.id);
+            const opt2 = new Option(`${adSoyad}${tc}`, h.id);
+            hastaSec.add(opt1);
+            filtreSec.add(opt2);
+        });
+
+        filtreSec.addEventListener('change', () => {
+            hastaSec.value = filtreSec.value;
+            tahlilleriYukle(filtreSec.value);
+        });
+
+        hastaSec.addEventListener('change', () => {
+            filtreSec.value = hastaSec.value;
+            tahlilleriYukle(hastaSec.value);
+        });
+    } catch {}
+
+    try {
+        const resD = await fetch('../api/poliklinik_doktor_listele.php');
+        const dataD = await resD.json();
+        const doktorlar = (dataD && dataD.data && Array.isArray(dataD.data.doktorlar)) ? dataD.data.doktorlar : [];
+        const doktorSec = document.getElementById('doktorSec');
+        doktorlar.forEach(d => {
+            const etiket = `${d.unvan || ''} ${d.ad_soyad || ''}`.trim();
+            doktorSec.add(new Option(etiket, d.id));
+        });
+    } catch {}
+}
+
+async function tahlilleriYukle(seciliHastaId = '') {
+    if (!yetkiliMi && !hastaMi) {
+        document.getElementById('tahlillerTabloBody').innerHTML =
+            '<tr><td colspan="7" class="text-center text-muted py-4">Giriş yapıldıktan sonra kayıtlar listelenir.</td></tr>';
+        return;
+    }
+
+    const params = new URLSearchParams();
+    params.set('rol', rol);
+    if (kullanici && kullanici.kullanici_adi) {
+        params.set('kullanici_adi', kullanici.kullanici_adi);
+    }
+    if (!hastaMi && seciliHastaId) {
+        params.set('hasta_id', seciliHastaId);
+    }
+
+    try {
+        const res = await fetch(`../api/tahlil_listele.php?${params.toString()}`);
+        const sonuc = await res.json();
+        const liste = (sonuc && sonuc.data && Array.isArray(sonuc.data.tahliller)) ? sonuc.data.tahliller : [];
+        const tbody = document.getElementById('tahlillerTabloBody');
+
+        if (!liste.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Görüntülenecek tahlil sonucu bulunamadı.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = liste.map(item => {
+            const gorunum = sonucVeDurumGorunumu(item);
+            return `
+                <tr class="${gorunum.satirSinif}">
+                    <td class="small text-muted">${(item.tarih || '').slice(0, 16)}</td>
+                    <td>
+                        <div class="fw-semibold">${item.hasta_ad_soyad || '-'}</div>
+                        <small class="text-muted">${item.tc_no || ''}</small>
+                    </td>
+                    <td class="fw-semibold">
+                        ${item.tahlil_adi}
+                        ${item.notlar ? `<div class="small text-muted fw-normal">${item.notlar}</div>` : ''}
+                    </td>
+                    <td>${gorunum.sonucHtml}</td>
+                    <td class="small text-muted">${item.referans_araligi || '-'}</td>
+                    <td>${gorunum.rozetHtml}</td>
+                    <td class="small">${item.doktor_ad_soyad || '-'}</td>
+                </tr>
+            `;
+        }).join('');
+    } catch {
+        mesajGoster('danger', 'Tahlil sonuçları yüklenirken bir hata oluştu.');
+    }
+}
+
+document.getElementById('tahlilForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!yetkiliMi) {
+        mesajGoster('danger', 'Bu işlem için yetkiniz bulunmuyor.');
+        return;
+    }
+
+    formDurumunuOtomatikGuncelle();
+
+    const payload = {
+        rol: rol,
+        hasta_id: document.getElementById('hastaSec').value,
+        doktor_id: document.getElementById('doktorSec').value,
+        tahlil_adi: document.getElementById('tahlilAdi').value.trim(),
+        sonuc_degeri: sonucInput.value.trim(),
+        referans_araligi: referansInput.value.trim(),
+        durum: durumSec.value,
+        notlar: document.getElementById('notlarInput').value.trim()
+    };
+
+    try {
+        const res = await fetch('../api/tahlil_ekle.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+            mesajGoster('success', data.message || 'Tahlil sonucu kaydedildi.');
+            document.getElementById('tahlilAdi').value = '';
+            sonucInput.value = '';
+            referansInput.value = '';
+            document.getElementById('notlarInput').value = '';
+            sinirOnizleme.textContent = '';
+            durumSec.value = 'Normal';
+            await tahlilleriYukle(document.getElementById('filtreHastaSec').value);
+        } else {
+            mesajGoster('danger', data.message || 'Tahlil kaydedilemedi.');
+        }
+    } catch {
+        mesajGoster('danger', 'Sunucu ile iletişim kurulurken hata oluştu.');
+    }
+});
+
+(async function baslat() {
+    await hastalariVeDoktorlariYukle();
+    await tahlilleriYukle('');
+})();
+</script>
+</body>
+</html>
