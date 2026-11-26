@@ -429,5 +429,7 @@ document.getElementById('filtre_durum').addEventListener('change', randevulariYu
 oturumBilgisiniGoster();
 secimVerileriniYukle().then(() => randevulariYukle());
 </script>
+<script src="../assets/auth-guard.js"></script>
+<script>VitaCoreAuth.sayfaKoru(['admin', 'doktor', 'danisma', 'hasta']);</script>
 </body>
 </html>

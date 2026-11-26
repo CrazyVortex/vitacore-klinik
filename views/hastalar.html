@@ -3,103 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitaCore Klinik | Hasta Yönetimi</title>
+    <title>VitaCore Klinik | Hasta Yönetimi &amp; Kayıt Merkezi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        body {
+            background: #f4f7fa;
+        }
+        .vc-card {
+            background: #ffffff;
+            border: 1px solid #dce5ef;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+        }
+        .vc-primary-btn {
+            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 11px;
+        }
+        .vc-primary-btn:hover {
+            color: #ffffff;
+            opacity: 0.96;
+        }
+        .badge-yas-cocuk {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+        .badge-yas-yetiskin {
+            background: #e6f4f1;
+            color: #0f766e;
+            border: 1px solid #b2dfd6;
+        }
+        .badge-yas-yasli {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        .badge-alerji {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            font-weight: 600;
+        }
+        .badge-alerji-yok {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .badge-acil {
+            background: #dc2626;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .vc-legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg vc-navbar">
-    <div class="container-fluid px-4">
-        <a class="vc-brand-mark" href="index.html">
-            <span class="vc-brand-pill">VC</span>
+<nav class="navbar navbar-expand-lg bg-white border-bottom px-3 py-2 mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+            <span class="px-2 py-1 rounded-3 text-white" style="background: linear-gradient(135deg,#0f766e,#0284c7);">VC</span>
             <span>VitaCore Klinik</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vcNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="vcNav">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
-                <li class="nav-item"><a class="vc-nav-link" href="dashboard.html">Genel Panel</a></li>
-                <li class="nav-item"><a class="vc-nav-link active" href="hastalar.html">Hastalar</a></li>
-                <li class="nav-item"><a class="vc-nav-link" href="randevular.html">Randevular</a></li>
-                <li class="nav-item"><a class="vc-nav-link" href="muayene.html">Muayene</a></li>
-                <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
-            </ul>
-            <div class="d-flex align-items-center gap-2">
-                <span id="aktifKullaniciRozet" class="badge rounded-pill text-bg-light border px-3 py-2">Misafir / Oturum Açılmadı</span>
-                <a href="login.html" id="girisCikisBtn" class="btn btn-sm btn-outline-secondary">Giriş / Çıkış</a>
-            </div>
+        <div class="navbar-nav me-auto gap-2">
+            <a class="nav-link" href="dashboard.html">Genel Panel</a>
+            <a class="nav-link active fw-semibold text-teal" href="hastalar.html">Hastalar</a>
+            <a class="nav-link" href="randevular.html">Randevular</a>
+            <a class="nav-link" href="muayene.html">Muayene</a>
+            <a class="nav-link" href="yonetim.html">Yönetim</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span id="aktifKullaniciRozet" class="badge text-bg-light border px-3 py-2">Oturum Kontrol Ediliyor...</span>
+            <a id="girisCikisBtn" href="login.html" class="btn btn-sm btn-outline-secondary">Giriş Yap</a>
         </div>
     </div>
 </nav>
 
-<main class="container-fluid px-4 py-4">
+<main class="container-fluid px-4 pb-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1">Hasta Yönetimi &amp; Kayıt Merkezi</h1>
-            <p class="text-muted mb-0">11 haneli T.C. doğrulama, mükerrer kayıt engeli, hasta arama ve randevu/geçmiş bağlantıları</p>
+            <p class="text-muted small mb-0">
+                11 haneli T.C. doğrulama, alerji &amp; acil uyarıları, yaş grubu renk etiketleri ve hasta kayıt akışı
+            </p>
         </div>
         <div class="d-flex gap-2">
-            <a href="dashboard.html" class="btn btn-outline-secondary">← Genel Panel</a>
-            <a href="randevular.html" class="btn btn-primary" style="background:#0f766e;border-color:#0f766e;">Randevu Ekranı →</a>
+            <a href="dashboard.html" class="btn btn-outline-secondary btn-sm px-3 py-2">&larr; Genel Panel</a>
+            <a href="randevular.html" class="btn vc-primary-btn btn-sm px-3 py-2">Randevu Ekranı &rarr;</a>
         </div>
     </div>
 
-    <div id="mesajKutusu" class="alert d-none" role="alert"></div>
+    <div id="sayfaUyari" class="alert d-none small mb-4"></div>
 
     <div class="row g-4">
-        <!-- Sol: Hasta Kayıt / Güncelleme Formu -->
-        <div class="col-lg-5">
+        <!-- Sol: Yeni Hasta Kaydı Formu -->
+        <div class="col-lg-5" id="yeniHastaPanel" data-hasta-gizle="true">
             <div class="vc-card p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 id="formBaslik" class="h5 fw-bold mb-0">Yeni Hasta Kaydı</h2>
-                    <span id="duzenlemeRozet" class="badge text-bg-warning d-none">Düzenleme Modu</span>
-                </div>
+                <h2 class="h5 fw-bold mb-3">Yeni Hasta Kaydı</h2>
 
-                <form id="hastaForm" novalidate>
-                    <input type="hidden" id="hasta_id" name="hasta_id">
+                <form id="hastaKayitForm" novalidate>
+                    <input type="hidden" id="hastaId" value="">
 
                     <div class="mb-3">
-                        <label for="tc_no" class="form-label fw-semibold">T.C. Kimlik No (11 Hane) <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="tc_no" name="tc_no" maxlength="11" inputmode="numeric" placeholder="Örn: 12345678901" required>
-                        <div class="form-text">Yalnızca 11 rakam kabul edilir; harf ve mükerrer T.C. engellenir.</div>
+                        <label for="tcNo" class="form-label fw-semibold small">T.C. Kimlik No (11 Hane) *</label>
+                        <input type="text" class="form-control" id="tcNo" maxlength="11" inputmode="numeric" placeholder="Örn: 12345678901" required>
+                        <div class="form-text" style="font-size: 0.75rem;">Yalnızca 11 rakam kabul edilir; mükerrer T.C. engellenir.</div>
                     </div>
 
                     <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label for="ad" class="form-label fw-semibold">Ad <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="ad" name="ad" placeholder="Ad" required>
+                        <div class="col-sm-6">
+                            <label for="ad" class="form-label fw-semibold small">Ad *</label>
+                            <input type="text" class="form-control" id="ad" placeholder="Ad" required>
                         </div>
-                        <div class="col-md-6">
-                            <label for="soyad" class="form-label fw-semibold">Soyad <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="soyad" name="soyad" placeholder="Soyad" required>
+                        <div class="col-sm-6">
+                            <label for="soyad" class="form-label fw-semibold small">Soyad *</label>
+                            <input type="text" class="form-control" id="soyad" placeholder="Soyad" required>
                         </div>
                     </div>
 
                     <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label for="dogum_tarihi" class="form-label fw-semibold">Doğum Tarihi <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" id="dogum_tarihi" name="dogum_tarihi" required>
+                        <div class="col-sm-6">
+                            <label for="dogumTarihi" class="form-label fw-semibold small">Doğum Tarihi *</label>
+                            <input type="date" class="form-control" id="dogumTarihi" required>
                         </div>
-                        <div class="col-md-6">
-                            <label for="cinsiyet" class="form-label fw-semibold">Cinsiyet <span class="text-danger">*</span></label>
-                            <select class="form-select" id="cinsiyet" name="cinsiyet" required>
+                        <div class="col-sm-6">
+                            <label for="cinsiyet" class="form-label fw-semibold small">Cinsiyet *</label>
+                            <select class="form-select" id="cinsiyet" required>
                                 <option value="">Seçiniz...</option>
-                                <option value="K">Kadın (K)</option>
-                                <option value="E">Erkek (E)</option>
+                                <option value="Kadın">Kadın</option>
+                                <option value="Erkek">Erkek</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="row g-2 mb-4">
-                        <div class="col-md-7">
-                            <label for="telefon" class="form-label fw-semibold">Telefon <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="telefon" name="telefon" placeholder="05xx xxx xx xx" required>
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label for="telefon" class="form-label fw-semibold small">Telefon *</label>
+                            <input type="text" class="form-control" id="telefon" placeholder="05xx xxx xx xx" required>
                         </div>
-                        <div class="col-md-5">
-                            <label for="kan_grubu" class="form-label fw-semibold">Kan Grubu</label>
-                            <select class="form-select" id="kan_grubu" name="kan_grubu">
-                                <option value="">Seçilmedi</option>
+                        <div class="col-sm-6">
+                            <label for="kanGrubu" class="form-label fw-semibold small">Kan Grubu</label>
+                            <select class="form-select" id="kanGrubu">
+                                <option value="Seçilmedi">Seçilmedi</option>
                                 <option value="A Rh+">A Rh+</option>
                                 <option value="A Rh-">A Rh-</option>
                                 <option value="B Rh+">B Rh+</option>
@@ -112,43 +165,67 @@
                         </div>
                     </div>
 
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <label for="alerjiDurumu" class="form-label fw-semibold small">Alerji Uyarısı</label>
+                            <input type="text" class="form-control" id="alerjiDurumu" placeholder="Örn: Penisilin, Fıstık (yoksa boş)">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="acilDurum" class="form-label fw-semibold small">Başvuru Önceliği</label>
+                            <select class="form-select" id="acilDurum">
+                                <option value="Standart" selected>Standart Kayıt</option>
+                                <option value="Acil">🚨 Acil Başvuru</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="kronikNot" class="form-label fw-semibold small">Kronik Hastalık / Klinik Not</label>
+                        <input type="text" class="form-control" id="kronikNot" placeholder="Örn: Hipertansiyon, Tip 2 Diyabet">
+                    </div>
+
                     <div class="d-flex gap-2">
-                        <button type="submit" id="kaydetBtn" class="btn btn-primary flex-grow-1" style="background:#0f766e;border-color:#0f766e;">Kaydet / Güncelle</button>
-                        <button type="button" id="formTemizleBtn" class="btn btn-outline-secondary">Formu Temizle</button>
+                        <button type="submit" class="btn vc-primary-btn flex-grow-1 py-2">Kaydet / Güncelle</button>
+                        <button type="button" id="formTemizleBtn" class="btn btn-outline-secondary px-3 py-2">Formu Temizle</button>
                     </div>
                 </form>
             </div>
         </div>
 
-        <!-- Sağ: Arama ve Hasta Listesi -->
+        <!-- Sağ: Kayıtlı Hastalar Tablosu -->
         <div class="col-lg-7">
             <div class="vc-card p-4">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                    <h2 class="h5 fw-bold mb-0">Kayıtlı Hastalar (<span id="hastaSayaci">0</span>)</h2>
+                    <h2 class="h5 fw-bold mb-0">Kayıtlı Hastalar (<span id="hastaSayisi">0</span>)</h2>
+                    <div class="d-flex flex-wrap gap-3 small text-muted">
+                        <span><span class="vc-legend-dot" style="background:#0284c7;"></span> 0-17 Çocuk</span>
+                        <span><span class="vc-legend-dot" style="background:#0f766e;"></span> 18-64 Yetişkin</span>
+                        <span><span class="vc-legend-dot" style="background:#d97706;"></span> 65+ Öncelikli</span>
+                        <span><span class="vc-legend-dot" style="background:#dc2626;"></span> Alerji / Acil</span>
+                    </div>
                 </div>
 
                 <div class="input-group mb-3">
-                    <input type="text" id="arama_metni" class="form-control" placeholder="T.C. No, Ad veya Soyad ile ara...">
-                    <button type="button" id="araBtn" class="btn btn-primary">Ara</button>
-                    <button type="button" id="aramaTemizleBtn" class="btn btn-outline-secondary">Temizle</button>
+                    <input type="text" id="aramaInput" class="form-control" placeholder="T.C. No, Ad, Soyad veya Alerji ile ara...">
+                    <button type="button" id="araBtn" class="btn btn-primary px-3">Ara</button>
+                    <button type="button" id="aramaTemizleBtn" class="btn btn-outline-secondary px-3">Temizle</button>
                 </div>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead class="table-light small">
                             <tr>
                                 <th>T.C. No</th>
-                                <th>Ad Soyad</th>
-                                <th>Cinsiyet</th>
-                                <th>Doğum Tarihi</th>
-                                <th>Telefon</th>
+                                <th>Ad Soyad &amp; Öncelik</th>
+                                <th>Yaş Grubu</th>
+                                <th>Alerji &amp; Kronik</th>
                                 <th>Kan</th>
                                 <th>İşlemler</th>
                             </tr>
                         </thead>
-                        <tbody id="hastaTablosu">
+                        <tbody id="hastaTabloGovde">
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">Hastalar yükleniyor...</td>
+                                <td colspan="6" class="text-center text-muted py-4">Kayıtlar yükleniyor...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -158,177 +235,215 @@
     </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/auth-guard.js"></script>
 <script>
-const hastaForm = document.getElementById('hastaForm');
-const mesajKutusu = document.getElementById('mesajKutusu');
-const tcInput = document.getElementById('tc_no');
+VitaCoreAuth.sayfaKoru(['admin', 'doktor', 'danisma']);
 
-function oturumBilgisiniGoster() {
-    const raw = localStorage.getItem('vitacore_user');
-    const rozet = document.getElementById('aktifKullaniciRozet');
-    const btn = document.getElementById('girisCikisBtn');
-    if (!raw) {
-        rozet.textContent = 'Misafir / Oturum Açılmadı';
-        btn.textContent = 'Giriş Yap';
-        btn.href = 'login.html';
+const DEPO_ANAHTARI = 'vitacore_hastalar_kayitlari';
+let hastalarListesi = [];
+
+const tcInput = document.getElementById('tcNo');
+const adInput = document.getElementById('ad');
+const soyadInput = document.getElementById('soyad');
+const dogumInput = document.getElementById('dogumTarihi');
+const cinsiyetSelect = document.getElementById('cinsiyet');
+const telefonInput = document.getElementById('telefon');
+const kanSelect = document.getElementById('kanGrubu');
+const alerjiInput = document.getElementById('alerjiDurumu');
+const acilSelect = document.getElementById('acilDurum');
+const kronikInput = document.getElementById('kronikNot');
+const hastaIdInput = document.getElementById('hastaId');
+const tabloGovde = document.getElementById('hastaTabloGovde');
+const hastaSayisiSpan = document.getElementById('hastaSayisi');
+const sayfaUyari = document.getElementById('sayfaUyari');
+
+function uyariGoster(tip, mesaj) {
+    sayfaUyari.className = `alert alert-${tip} small mb-4`;
+    sayfaUyari.textContent = mesaj;
+    sayfaUyari.classList.remove('d-none');
+}
+
+function yasHesapla(dogumTarihiStr) {
+    if (!dogumTarihiStr) return null;
+    const dogum = new Date(dogumTarihiStr);
+    if (Number.isNaN(dogum.getTime())) return null;
+    const bugun = new Date();
+    let yas = bugun.getFullYear() - dogum.getFullYear();
+    const ayFarki = bugun.getMonth() - dogum.getMonth();
+    if (ayFarki < 0 || (ayFarki === 0 && bugun.getDate() < dogum.getDate())) {
+        yas--;
+    }
+    return Math.max(0, yas);
+}
+
+function yasRozetiHtml(dogumTarihiStr) {
+    const yas = yasHesapla(dogumTarihiStr);
+    if (yas === null) return '<span class="badge text-bg-light border">-</span>';
+    if (yas < 18) {
+        return `<span class="badge badge-yas-cocuk rounded-pill px-2 py-1">${yas} yaş • Çocuk</span>`;
+    }
+    if (yas >= 65) {
+        return `<span class="badge badge-yas-yasli rounded-pill px-2 py-1">${yas} yaş • 65+</span>`;
+    }
+    return `<span class="badge badge-yas-yetiskin rounded-pill px-2 py-1">${yas} yaş • Yetişkin</span>`;
+}
+
+function alerjiRozetiHtml(h) {
+    const alerji = (h.alerji_durumu || '').trim();
+    const kronik = (h.kronik_not || '').trim();
+    let html = '';
+    if (alerji && alerji.toLowerCase() !== 'yok') {
+        html += `<span class="badge badge-alerji rounded-pill px-2 py-1 mb-1 d-inline-block">⚠️ ${alerji}</span>`;
+    } else {
+        html += `<span class="badge badge-alerji-yok rounded-pill px-2 py-1 mb-1 d-inline-block">Alerji Yok</span>`;
+    }
+    if (kronik) {
+        html += `<div class="text-muted" style="font-size:0.75rem;">${kronik}</div>`;
+    }
+    return html;
+}
+
+function tabloCiz(liste) {
+    hastaSayisiSpan.textContent = liste.length;
+    if (!liste.length) {
+        tabloGovde.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Gösterilecek hasta kaydı bulunamadı.</td></tr>';
         return;
     }
-    try {
-        const u = JSON.parse(raw);
-        rozet.textContent = `${u.ad_soyad || u.kullanici_adi} (${u.rol})`;
-        btn.textContent = 'Çıkış Yap';
-        btn.href = 'login.html';
-        btn.onclick = () => localStorage.removeItem('vitacore_user');
-    } catch {}
+
+    tabloGovde.innerHTML = liste.map((h, idx) => {
+        const acilRozet = h.acil_durum === 'Acil'
+            ? '<span class="badge badge-acil rounded-pill ms-1">ACİL</span>'
+            : '';
+        return `
+            <tr>
+                <td class="fw-semibold small">${h.tc_no}</td>
+                <td>
+                    <div class="fw-semibold">${h.ad} ${h.soyad}${acilRozet}</div>
+                    <div class="text-muted" style="font-size:0.75rem;">${h.cinsiyet || '-'} • ${h.telefon || '-'}</div>
+                </td>
+                <td>${yasRozetiHtml(h.dogum_tarihi)}</td>
+                <td>${alerjiRozetiHtml(h)}</td>
+                <td><span class="badge text-bg-light border">${h.kan_grubu || 'Seçilmedi'}</span></td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="kayitDuzenle(${idx})">Düzenle</button>
+                </td>
+            </tr>
+        `;
+    }).join('');
 }
 
-function mesajGoster(tip, metin) {
-    mesajKutusu.className = `alert alert-${tip}`;
-    mesajKutusu.textContent = metin;
-    mesajKutusu.classList.remove('d-none');
+function kayitlariYukle() {
+    const yerel = localStorage.getItem(DEPO_ANAHTARI);
+    if (yerel) {
+        try {
+            hastalarListesi = JSON.parse(yerel);
+        } catch {
+            hastalarListesi = [];
+        }
+    }
+    tabloCiz(hastalarListesi);
 }
 
-function mesajGizle() {
-    mesajKutusu.classList.add('d-none');
-    mesajKutusu.textContent = '';
-}
+window.kayitDuzenle = function (index) {
+    const h = hastalarListesi[index];
+    if (!h) return;
+    hastaIdInput.value = index;
+    tcInput.value = h.tc_no || '';
+    adInput.value = h.ad || '';
+    soyadInput.value = h.soyad || '';
+    dogumInput.value = h.dogum_tarihi || '';
+    cinsiyetSelect.value = h.cinsiyet || '';
+    telefonInput.value = h.telefon || '';
+    kanSelect.value = h.kan_grubu || 'Seçilmedi';
+    alerjiInput.value = h.alerji_durumu || '';
+    acilSelect.value = h.acil_durum || 'Standart';
+    kronikInput.value = h.kronik_not || '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 tcInput.addEventListener('input', () => {
     tcInput.value = tcInput.value.replace(/\D/g, '').slice(0, 11);
 });
 
-function formuTemizle() {
-    hastaForm.reset();
-    document.getElementById('hasta_id').value = '';
-    document.getElementById('formBaslik').textContent = 'Yeni Hasta Kaydı';
-    document.getElementById('duzenlemeRozet').classList.add('d-none');
-    mesajGizle();
-}
+document.getElementById('formTemizleBtn').addEventListener('click', () => {
+    document.getElementById('hastaKayitForm').reset();
+    hastaIdInput.value = '';
+});
 
-function hastaDuzenle(hasta) {
-    document.getElementById('hasta_id').value = hasta.id;
-    document.getElementById('tc_no').value = hasta.tc_no;
-    document.getElementById('ad').value = hasta.ad;
-    document.getElementById('soyad').value = hasta.soyad;
-    document.getElementById('dogum_tarihi').value = hasta.dogum_tarihi;
-    document.getElementById('cinsiyet').value = hasta.cinsiyet;
-    document.getElementById('telefon').value = hasta.telefon;
-    document.getElementById('kan_grubu').value = hasta.kan_grubu || '';
-    document.getElementById('formBaslik').textContent = `Hasta Düzenle (#${hasta.id})`;
-    document.getElementById('duzenlemeRozet').classList.remove('d-none');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-async function hastalariYukle(q = '') {
-    try {
-        const url = q ? `../api/hasta_listele.php?q=${encodeURIComponent(q)}` : '../api/hasta_listele.php';
-        const res = await fetch(url);
-        const json = await res.json();
-        const tbody = document.getElementById('hastaTablosu');
-        const sayac = document.getElementById('hastaSayaci');
-
-        if (!json.ok || !Array.isArray(json.data)) {
-            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">Hasta listesi alınamadı.</td></tr>';
-            return;
-        }
-
-        sayac.textContent = json.data.length;
-
-        if (json.data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Kayıtlı hasta bulunamadı.</td></tr>';
-            return;
-        }
-
-        tbody.innerHTML = json.data.map(h => {
-            const safeJson = JSON.stringify(h).replace(/"/g, '&quot;');
-            return `
-                <tr>
-                    <td><code>${h.tc_no}</code></td>
-                    <td class="fw-semibold">${h.ad} ${h.soyad}</td>
-                    <td>${h.cinsiyet}</td>
-                    <td>${h.dogum_tarihi}</td>
-                    <td>${h.telefon}</td>
-                    <td>${h.kan_grubu ? `<span class="badge text-bg-light border">${h.kan_grubu}</span>` : '-'}</td>
-                    <td>
-                        <div class="d-flex flex-wrap gap-1">
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="hastaDuzenle(${safeJson})">Düzenle</button>
-                            <a href="randevular.html?hasta_id=${h.id}" class="btn btn-sm btn-outline-success">Randevu Ver</a>
-                            <a href="muayene.html?hasta_id=${h.id}" class="btn btn-sm btn-outline-dark">Geçmişi Gör</a>
-                        </div>
-                    </td>
-                </tr>
-            `;
-        }).join('');
-    } catch {
-        document.getElementById('hastaTablosu').innerHTML =
-            '<tr><td colspan="7" class="text-center text-danger py-4">Sunucu bağlantı hatası oluştu.</td></tr>';
-    }
-}
-
-hastaForm.addEventListener('submit', async (e) => {
+document.getElementById('hastaKayitForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    mesajGizle();
+    const tc_no = tcInput.value.trim();
+    const ad = adInput.value.trim();
+    const soyad = soyadInput.value.trim();
+    const dogum_tarihi = dogumInput.value;
+    const cinsiyet = cinsiyetSelect.value;
+    const telefon = telefonInput.value.trim();
 
-    const payload = {
-        hasta_id: document.getElementById('hasta_id').value.trim(),
-        tc_no: tcInput.value.trim(),
-        ad: document.getElementById('ad').value.trim(),
-        soyad: document.getElementById('soyad').value.trim(),
-        dogum_tarihi: document.getElementById('dogum_tarihi').value,
-        cinsiyet: document.getElementById('cinsiyet').value,
-        telefon: document.getElementById('telefon').value.trim(),
-        kan_grubu: document.getElementById('kan_grubu').value
+    if (tc_no.length !== 11) {
+        uyariGoster('danger', 'T.C. Kimlik No tam 11 haneli rakam olmalıdır.');
+        return;
+    }
+    if (!ad || !soyad || !dogum_tarihi || !cinsiyet || !telefon) {
+        uyariGoster('danger', 'Lütfen zorunlu (*) alanların tamamını doldurun.');
+        return;
+    }
+
+    const duzenIdx = hastaIdInput.value === '' ? -1 : Number(hastaIdInput.value);
+    const mukerrer = hastalarListesi.some((item, i) => item.tc_no === tc_no && i !== duzenIdx);
+    if (mukerrer) {
+        uyariGoster('danger', 'Bu T.C. Kimlik Numarası ile zaten kayıtlı bir hasta bulunuyor.');
+        return;
+    }
+
+    const yeniKayit = {
+        tc_no,
+        ad,
+        soyad,
+        dogum_tarihi,
+        cinsiyet,
+        telefon,
+        kan_grubu: kanSelect.value,
+        alerji_durumu: alerjiInput.value.trim(),
+        acil_durum: acilSelect.value,
+        kronik_not: kronikInput.value.trim()
     };
 
-    if (!payload.tc_no || !payload.ad || !payload.soyad || !payload.dogum_tarihi || !payload.cinsiyet || !payload.telefon) {
-        mesajGoster('danger', 'Lütfen tüm zorunlu alanları eksiksiz doldurun.');
-        return;
+    if (duzenIdx >= 0 && hastalarListesi[duzenIdx]) {
+        hastalarListesi[duzenIdx] = yeniKayit;
+        uyariGoster('success', `${ad} ${soyad} hasta kaydı güncellendi.`);
+    } else {
+        hastalarListesi.unshift(yeniKayit);
+        uyariGoster('success', `${ad} ${soyad} için yeni hasta kaydı oluşturuldu.`);
     }
 
-    if (!/^[1-9][0-9]{10}$/.test(payload.tc_no)) {
-        mesajGoster('danger', 'T.C. Kimlik No 11 haneli olmalı, harf içermemeli ve 0 ile başlamamalıdır.');
-        return;
-    }
-
-    try {
-        const res = await fetch('../api/hasta_kaydet.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-
-        if (!res.ok || !json.ok) {
-            mesajGoster('danger', json.message || 'Kayıt işlemi başarısız.');
-            return;
-        }
-
-        mesajGoster('success', json.message);
-        formuTemizle();
-        await hastalariYukle(document.getElementById('arama_metni').value.trim());
-    } catch {
-        mesajGoster('danger', 'Sunucu ile iletişim kurulamadı.');
-    }
+    localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(hastalarListesi));
+    tabloCiz(hastalarListesi);
+    document.getElementById('hastaKayitForm').reset();
+    hastaIdInput.value = '';
 });
 
-document.getElementById('formTemizleBtn').addEventListener('click', formuTemizle);
-document.getElementById('araBtn').addEventListener('click', () => {
-    hastalariYukle(document.getElementById('arama_metni').value.trim());
-});
+function filtrele() {
+    const q = document.getElementById('aramaInput').value.trim().toLowerCase();
+    if (!q) {
+        tabloCiz(hastalarListesi);
+        return;
+    }
+    const sonuc = hastalarListesi.filter(h =>
+        (h.tc_no || '').toLowerCase().includes(q) ||
+        `${h.ad || ''} ${h.soyad || ''}`.toLowerCase().includes(q) ||
+        (h.alerji_durumu || '').toLowerCase().includes(q)
+    );
+    tabloCiz(sonuc);
+}
+
+document.getElementById('araBtn').addEventListener('click', filtrele);
+document.getElementById('aramaInput').addEventListener('input', filtrele);
 document.getElementById('aramaTemizleBtn').addEventListener('click', () => {
-    document.getElementById('arama_metni').value = '';
-    hastalariYukle('');
-});
-document.getElementById('arama_metni').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        hastalariYukle(e.target.value.trim());
-    }
+    document.getElementById('aramaInput').value = '';
+    tabloCiz(hastalarListesi);
 });
 
-oturumBilgisiniGoster();
-hastalariYukle();
+kayitlariYukle();
 </script>
 </body>
 </html>

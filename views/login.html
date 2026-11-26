@@ -3,215 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VitaCore Klinik | Giriş Ekranı</title>
+    <title>VitaCore Klinik | Güvenli Giriş</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/style.css">
     <style>
         body {
             min-height: 100vh;
-            background: radial-gradient(circle at top right, #e0f2fe 0%, #f4f7fa 48%, #ecfdf5 100%);
+            background: linear-gradient(135deg, #eef6f5 0%, #e8f1fc 55%, #f8fafc 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
-        .login-shell {
-            max-width: 980px;
+        .vc-login-shell {
+            position: relative;
             width: 100%;
+            max-width: 1020px;
             background: #ffffff;
-            border-radius: 24px;
+            border: 1px solid #dce5ef;
+            border-radius: 22px;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-            border: 1px solid rgba(15, 118, 110, 0.12);
         }
-        .brand-panel {
-            background: linear-gradient(145deg, #0f766e 0%, #0284c7 100%);
+        .vc-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            z-index: 10;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #dbe3ee;
+            background: #ffffff;
+            color: #334155;
+            font-size: 1.35rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        .vc-close-btn:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #b91c1c;
+            transform: scale(1.05);
+        }
+        .vc-left-panel {
+            background: linear-gradient(155deg, #0f766e 0%, #0b4f6c 100%);
             color: #ffffff;
-            padding: 40px 36px;
+            padding: 36px 30px;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-        .brand-badge {
+        .vc-title-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            letter-spacing: 0.4px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.16);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            backdrop-filter: blur(6px);
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+            flex-shrink: 0;
         }
-        .form-panel {
-            padding: 40px 36px;
+        .vc-role-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 11px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: left;
+            width: 100%;
         }
-        .btn-vitacore {
-            background: linear-gradient(135deg, #0f766e, #0284c7);
+        .vc-role-card:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+        }
+        .vc-role-card.active {
+            border-color: #0f766e;
+            background: #e6f4f1;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+        }
+        .vc-role-emoji {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            flex-shrink: 0;
+        }
+        .vc-fancy-login-btn {
+            background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
             border: none;
-            color: #fff;
+            color: #ffffff;
             font-weight: 600;
-            padding: 11px 18px;
+            padding: 11px 22px;
             border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
+            transition: all 0.2s ease;
         }
-        .btn-vitacore:hover {
-            opacity: 0.94;
-            color: #fff;
+        .vc-fancy-login-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px rgba(2, 132, 199, 0.28);
+            color: #ffffff;
         }
-        .quick-links a {
-            font-size: 0.82rem;
-            text-decoration: none;
+        .vc-user-badge-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+        .vc-forgot-box {
+            background: #f8fafc;
+            border: 1px solid #dbe4ef;
+            border-radius: 14px;
+            padding: 16px;
         }
     </style>
 </head>
 <body>
-<div class="login-shell row g-0">
-    <!-- Sol Tanıtım & Hızlı Erişim -->
-    <div class="col-lg-5 brand-panel">
-        <div>
-            <span class="brand-badge">VitaCore Klinik • v2026</span>
-            <h1 class="h3 fw-bold mt-4 mb-3">Akıllı Klinik &amp; Randevu Operasyon Merkezi</h1>
-            <p class="text-white-50 mb-4" style="color: rgba(255,255,255,0.88) !important;">
-                Gerçek zamanlı poliklinik yoğunluk analizi, tahmini bekleme süresi ve çakışma önleyici randevu yönetimi tek bir merkezde.
-            </p>
-            <ul class="list-unstyled small d-grid gap-2">
-                <li>• <strong>Başhekim (admin):</strong> <code>bashekim</code> / <code>123456</code></li>
-                <li>• <strong>Danışma (danisma):</strong> <code>danisma1</code> / <code>123456</code></li>
-                <li>• <strong>Doktor (doktor):</strong> <code>dr.elif</code> / <code>123456</code></li>
-            </ul>
-        </div>
+<div class="vc-login-shell">
+    <a href="index.html" class="vc-close-btn" title="Ana Sayfaya Dön">&times;</a>
 
-        <div class="pt-4 border-top border-white border-opacity-25">
-            <div class="small fw-semibold mb-2">Doğrudan Modül Bağlantıları</div>
-            <div class="d-flex flex-wrap gap-2 quick-links">
-                <a href="dashboard.html" class="btn btn-sm btn-light text-dark fw-medium">Ana Panel</a>
-                <a href="hastalar.html" class="btn btn-sm btn-outline-light">Hastalar</a>
-                <a href="randevular.html" class="btn btn-sm btn-outline-light">Randevular</a>
-                <a href="muayene.html" class="btn btn-sm btn-outline-light">Muayene</a>
-                <a href="yonetim.html" class="btn btn-sm btn-outline-light">Yönetim</a>
-            </div>
-        </div>
-    </div>
+    <div class="row g-0">
+        <!-- Sol Bilgilendirme Alanı -->
+        <div class="col-lg-5">
+            <div class="vc-left-panel">
+                <div>
+                    <span class="badge rounded-pill bg-white text-dark fw-semibold px-3 py-2 mb-3">
+                        🧑🏽‍⚕️ VitaCore Klinik • Güvenli Erişim
+                    </span>
+                    <h1 class="h3 fw-bold mb-3">Kimlik ve Yetki Doğrulama</h1>
+                    <p class="small opacity-90 mb-4" style="line-height: 1.6;">
+                        Klinik kayıtlarının gizliliği ve işlem güvenliği için rolünüze uygun hesapla güvenli oturum açın.
+                    </p>
 
-    <!-- Sağ Giriş Formu -->
-    <div class="col-lg-7 form-panel">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h2 class="h4 fw-bold text-dark mb-1">Sisteme Giriş Yap</h2>
-                <p class="text-muted small mb-0">Rolünüze uygun yetkilerle devam etmek için bilgilerinizi girin.</p>
-            </div>
-            <span class="badge text-bg-light border text-secondary">PHP PDO + MySQL</span>
-        </div>
+                    <div class="bg-white bg-opacity-10 rounded-4 p-3 mb-3 border border-white border-opacity-25">
+                        <div class="fw-bold small mb-1">🛡️ Neden Giriş &amp; Yetki Ayrımı?</div>
+                        <p class="small mb-0 opacity-90" style="line-height: 1.55;">
+                            Hasta randevu alabilir ancak muayene, tanı, reçete ve tüm hasta geçmişi yalnızca yetkili sağlık personeline açıktır. Klinik kayıtları güvenlik nedeniyle rol bazlı korunur.
+                        </p>
+                    </div>
+                </div>
 
-        <div id="uyariKutusu" class="alert alert-danger d-none" role="alert"></div>
-
-        <form id="loginForm" novalidate>
-            <div class="mb-3">
-                <label for="kullanici_adi" class="form-label fw-semibold">Kullanıcı Adı <span class="text-danger">*</span></label>
-                <input type="text" class="form-control form-control-lg" id="kullanici_adi" name="kullanici_adi" placeholder="Örn: bashekim veya danisma1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="sifre" class="form-label fw-semibold">Şifre <span class="text-danger">*</span></label>
-                <div class="input-group">
-                    <input type="password" class="form-control form-control-lg" id="sifre" name="sifre" placeholder="Şifrenizi girin" required>
-                    <button class="btn btn-outline-secondary" type="button" id="sifreGosterBtn">Göster</button>
+                <div class="small opacity-85 border-top border-white border-opacity-25 pt-3">
+                    VitaCore Klinik Dijital Sağlık ve Hasta Güvenliği Altyapısı
                 </div>
             </div>
+        </div>
 
-            <div class="mb-4">
-                <label for="rol" class="form-label fw-semibold">Giriş Rolü (İsteğe Bağlı Filtre)</label>
-                <select class="form-select" id="rol" name="rol">
-                    <option value="">Otomatik Rol Algıla</option>
-                    <option value="admin">Başhekim / Yönetici (admin)</option>
-                    <option value="danisma">Danışma / Sekreter (danisma)</option>
-                    <option value="doktor">Doktor (doktor)</option>
-                </select>
-            </div>
+        <!-- Sağ Giriş Formu -->
+        <div class="col-lg-7">
+            <div class="p-4 p-md-5 pe-md-5">
+                <div class="d-flex align-items-center gap-2 pe-4 mb-1">
+                    <span class="vc-title-logo" aria-hidden="true">VC</span>
+                    <h2 class="h4 fw-bold mb-0">Sisteme Giriş Yap</h2>
+                </div>
+                <p id="rolAciklamaMetni" class="text-muted small mb-4">
+                    Sisteme girmek için lütfen giriş bilgilerinizi yazın.
+                </p>
 
-            <div class="d-flex gap-2 mb-4">
-                <button type="submit" class="btn btn-vitacore flex-grow-1">Giriş Yap</button>
-                <button type="reset" class="btn btn-outline-secondary px-4" id="temizleBtn">Temizle</button>
-            </div>
+                <div id="hataKutusu" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                <div id="bilgiKutusu" class="alert alert-success d-none py-2 small" role="alert"></div>
 
-            <div class="border-top pt-3">
-                <div class="small text-muted mb-2">Hızlı Test Doldurma:</div>
-                <div class="d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="hizliDoldur('bashekim', '123456', 'admin')">Başhekim Doldur</button>
-                    <button type="button" class="btn btn-sm btn-outline-teal" style="border-color:#0f766e;color:#0f766e;" onclick="hizliDoldur('danisma1', '123456', 'danisma')">Danışma Doldur</button>
-                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="hizliDoldur('dr.elif', '123456', 'doktor')">Doktor Doldur</button>
+                <!-- Yetki Alanı Seçim Kartları -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-muted">Yetki Alanı</label>
+                    <div class="row g-2">
+                        <div class="col-6 col-md-3">
+                            <button type="button" class="vc-role-card active" data-rol="admin">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="vc-role-emoji">🛡️</span>
+                                    <div>
+                                        <div class="fw-bold small">Yönetici</div>
+                                        <div class="text-muted" style="font-size: 0.68rem;">Klinik &amp; kapasite</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button type="button" class="vc-role-card" data-rol="doktor">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="vc-role-emoji">🩺</span>
+                                    <div>
+                                        <div class="fw-bold small">Doktor</div>
+                                        <div class="text-muted" style="font-size: 0.68rem;">Muayene &amp; reçete</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button type="button" class="vc-role-card" data-rol="danisma">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="vc-role-emoji">👩🏻‍⚕️</span>
+                                    <div>
+                                        <div class="fw-bold small">Hemşire</div>
+                                        <div class="text-muted" style="font-size: 0.68rem;">Kayıt &amp; randevu</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button type="button" class="vc-role-card" data-rol="hasta">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="vc-role-emoji">🧑🏻</span>
+                                    <div>
+                                        <div class="fw-bold small">Hasta</div>
+                                        <div class="text-muted" style="font-size: 0.68rem;">Sadece randevu</div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label id="kullaniciEtiketi" for="kullaniciAdi" class="form-label fw-semibold small">Kullanıcı Adı *</label>
+                        <input type="text" class="form-control" id="kullaniciAdi" name="kullanici_adi" placeholder="Kullanıcı adınızı girin" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="sifre" class="form-label fw-semibold small mb-0">Şifre *</label>
+                            <button type="button" id="sifremiUnuttumAcBtn" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold">
+                                Şifremi Unuttum
+                            </button>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="sifre" name="sifre" placeholder="Şifrenizi girin" required>
+                            <button type="button" class="btn btn-outline-secondary" id="sifreGosterBtn">Göster</button>
+                        </div>
+                    </div>
+
+                    <div id="yetkiBilgiNotu" class="mb-4 small text-muted bg-light border rounded-3 px-3 py-2">
+                        Yönetici oturumu: Poliklinik, doktor ve kapasite yönetimi ekranına erişim sağlar.
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button type="submit" class="vc-fancy-login-btn flex-grow-1">
+                            <span class="vc-user-badge-circle">👤</span>
+                            <span>Giriş Yap</span>
+                        </button>
+                        <button type="button" id="temizleBtn" class="btn btn-outline-secondary px-3 py-2">Temizle</button>
+                    </div>
+                </form>
+
+                <!-- Şifremi Unuttum İşlem Alanı -->
+                <div id="sifremiUnuttumPanel" class="vc-forgot-box mt-4 d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold small text-dark">🔑 Şifre Kurtarma &amp; Sıfırlama Adımları</span>
+                        <button type="button" id="sifremiUnuttumKapatBtn" class="btn-close small"></button>
+                    </div>
+                    <p class="text-muted mb-2" style="font-size: 0.8rem; line-height: 1.45;">
+                        1. Kullanıcı adınızı (veya hasta için T.C. / kayıtlı bilginizi) girin.<br>
+                        2. Doğrulama talebi oluşturun veya sistem yönetimiyle iletişime geçerek yeni şifre tanımlayın.
+                    </p>
+                    <div class="input-group input-group-sm mb-2">
+                        <input type="text" id="kurtarmaBilgi" class="form-control" placeholder="Kullanıcı adı veya T.C. / e-posta">
+                        <button type="button" id="kurtarmaGonderBtn" class="btn btn-outline-primary fw-semibold">Talep Gönder</button>
+                    </div>
+                    <div id="kurtarmaDurum" class="small text-success d-none"></div>
                 </div>
             </div>
-        </form>
+        </div>
     </div>
 </div>
 
 <script>
-const loginForm = document.getElementById('loginForm');
-const uyariKutusu = document.getElementById('uyariKutusu');
+const hataKutusu = document.getElementById('hataKutusu');
+const bilgiKutusu = document.getElementById('bilgiKutusu');
+const kullaniciInput = document.getElementById('kullaniciAdi');
+const kullaniciEtiketi = document.getElementById('kullaniciEtiketi');
 const sifreInput = document.getElementById('sifre');
-const sifreGosterBtn = document.getElementById('sifreGosterBtn');
+const yetkiBilgiNotu = document.getElementById('yetkiBilgiNotu');
+const roleCards = document.querySelectorAll('.vc-role-card');
+const sifremiUnuttumPanel = document.getElementById('sifremiUnuttumPanel');
+const kurtarmaDurum = document.getElementById('kurtarmaDurum');
+let seciliRol = 'admin';
 
-function uyariGoster(mesaj) {
-    uyariKutusu.textContent = mesaj;
-    uyariKutusu.classList.remove('d-none');
+const rolNotlari = {
+    admin: {
+        etiket: 'Kullanıcı Adı *',
+        placeholder: 'Yönetici kullanıcı adını girin',
+        not: 'Yönetici oturumu: Poliklinik, doktor ve kapasite yönetimi ekranına erişim sağlar.'
+    },
+    doktor: {
+        etiket: 'Kullanıcı Adı *',
+        placeholder: 'Doktor kullanıcı adını girin',
+        not: 'Doktor oturumu: Muayene, tanı, reçete ve hasta geçmişi ekranlarına erişim sağlar.'
+    },
+    danisma: {
+        etiket: 'Kullanıcı Adı *',
+        placeholder: 'Hemşire kullanıcı adını girin',
+        not: 'Hemşire oturumu: Hasta kaydı, randevu ve poliklinik sıra işlemlerine erişim sağlar.'
+    },
+    hasta: {
+        etiket: 'Hasta Kullanıcı Adı veya T.C. No *',
+        placeholder: 'Hasta kullanıcı adı veya T.C. kimlik no girin',
+        not: 'Hasta oturumu: Yalnızca uygun saatlerden randevu alabilirsiniz; muayene, tanı, reçete ve diğer hasta kayıtları kapalıdır.'
+    }
+};
+
+function rolAyarla(rol) {
+    seciliRol = rol;
+    roleCards.forEach(c => c.classList.toggle('active', c.dataset.rol === rol));
+    const cfg = rolNotlari[rol] || rolNotlari.admin;
+    kullaniciEtiketi.textContent = cfg.etiket;
+    kullaniciInput.placeholder = cfg.placeholder;
+    yetkiBilgiNotu.textContent = cfg.not;
 }
 
-function uyariGizle() {
-    uyariKutusu.classList.add('d-none');
-    uyariKutusu.textContent = '';
+function mesajGoster(tip, metin) {
+    hataKutusu.classList.add('d-none');
+    bilgiKutusu.classList.add('d-none');
+    if (tip === 'hata') {
+        hataKutusu.textContent = metin;
+        hataKutusu.classList.remove('d-none');
+    } else {
+        bilgiKutusu.textContent = metin;
+        bilgiKutusu.classList.remove('d-none');
+    }
 }
 
-function hizliDoldur(kAdi, sifre, rol) {
-    document.getElementById('kullanici_adi').value = kAdi;
-    document.getElementById('sifre').value = sifre;
-    document.getElementById('rol').value = rol;
-    uyariGizle();
-}
+roleCards.forEach(card => {
+    card.addEventListener('click', () => rolAyarla(card.dataset.rol));
+});
 
-sifreGosterBtn.addEventListener('click', () => {
-    const gizliMi = sifreInput.type === 'password';
-    sifreInput.type = gizliMi ? 'text' : 'password';
-    sifreGosterBtn.textContent = gizliMi ? 'Gizle' : 'Göster';
+document.getElementById('sifreGosterBtn').addEventListener('click', function () {
+    const isPassword = sifreInput.type === 'password';
+    sifreInput.type = isPassword ? 'text' : 'password';
+    this.textContent = isPassword ? 'Gizle' : 'Göster';
 });
 
 document.getElementById('temizleBtn').addEventListener('click', () => {
-    sifreInput.type = 'password';
-    sifreGosterBtn.textContent = 'Göster';
-    uyariGizle();
+    kullaniciInput.value = '';
+    sifreInput.value = '';
+    hataKutusu.classList.add('d-none');
+    bilgiKutusu.classList.add('d-none');
 });
 
-loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    uyariGizle();
+document.getElementById('sifremiUnuttumAcBtn').addEventListener('click', () => {
+    sifremiUnuttumPanel.classList.toggle('d-none');
+    kurtarmaDurum.classList.add('d-none');
+});
 
-    const kullanici_adi = document.getElementById('kullanici_adi').value.trim();
+document.getElementById('sifremiUnuttumKapatBtn').addEventListener('click', () => {
+    sifremiUnuttumPanel.classList.add('d-none');
+});
+
+document.getElementById('kurtarmaGonderBtn').addEventListener('click', () => {
+    const bilgi = document.getElementById('kurtarmaBilgi').value.trim();
+    kurtarmaDurum.classList.remove('d-none');
+    if (!bilgi) {
+        kurtarmaDurum.className = 'small text-danger';
+        kurtarmaDurum.textContent = 'Lütfen önce kullanıcı adı veya T.C. / e-posta bilginizi girin.';
+        return;
+    }
+    kurtarmaDurum.className = 'small text-success';
+    kurtarmaDurum.textContent = `"${bilgi}" için şifre sıfırlama talebi kaydedildi. Yeni şifre tanımlama için doğrulama adımlarını tamamlayabilirsiniz.`;
+});
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const kullanici_adi = kullaniciInput.value.trim();
     const sifre = sifreInput.value;
-    const rol = document.getElementById('rol').value;
 
     if (!kullanici_adi || !sifre) {
-        uyariGoster('Lütfen kullanıcı adı ve şifre alanlarını doldurun.');
+        mesajGoster('hata', 'Lütfen kullanıcı adı ve şifre alanlarını doldurun.');
         return;
     }
 
     try {
-        const response = await fetch('../api/login.php', {
+        const res = await fetch('../api/login.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ kullanici_adi, sifre, rol })
+            body: JSON.stringify({ kullanici_adi, sifre, rol: seciliRol })
         });
-        const result = await response.json();
+        const data = await res.json();
 
-        if (!response.ok || !result.ok) {
-            uyariGoster(result.message || 'Giriş başarısız.');
+        if (!res.ok || !data.ok) {
+            mesajGoster('hata', data.mesaj || 'Giriş doğrulanamadı.');
             return;
         }
 
-        localStorage.setItem('vitacore_user', JSON.stringify(result.data));
-        window.location.href = 'dashboard.html';
+        localStorage.setItem('vitacore_user', JSON.stringify(data.kullanici));
+        const adMetni = data.kullanici && data.kullanici.ad_soyad ? `, ${data.kullanici.ad_soyad}` : '';
+        mesajGoster('bilgi', `VitaCore Klinik'e Hoş Geldiniz${adMetni}! Yönlendiriliyorsunuz...`);
+
+        setTimeout(() => {
+            if (data.kullanici.rol === 'doktor') {
+                window.location.href = 'muayene.html';
+            } else if (data.kullanici.rol === 'admin') {
+                window.location.href = 'yonetim.html';
+            } else if (data.kullanici.rol === 'hasta') {
+                window.location.href = 'randevular.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }, 700);
     } catch (err) {
-        uyariGoster('Sunucuya bağlanılamadı. XAMPP Apache/MySQL servislerinin açık olduğundan emin olun.');
+        mesajGoster('hata', 'Sunucuya bağlanırken bir hata oluştu.');
     }
 });
 </script>
