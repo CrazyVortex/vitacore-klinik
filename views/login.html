@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCore Klinik | Giriş Ekranı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #e0f2fe 0%, #f4f7fa 48%, #ecfdf5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        .login-shell {
+            max-width: 980px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 118, 110, 0.12);
+        }
+        .brand-panel {
+            background: linear-gradient(145deg, #0f766e 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            backdrop-filter: blur(6px);
+        }
+        .form-panel {
+            padding: 40px 36px;
+        }
+        .btn-vitacore {
+            background: linear-gradient(135deg, #0f766e, #0284c7);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 11px 18px;
+            border-radius: 12px;
+        }
+        .btn-vitacore:hover {
+            opacity: 0.94;
+            color: #fff;
+        }
+        .quick-links a {
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="login-shell row g-0">
+    <!-- Sol Tanıtım & Hızlı Erişim -->
+    <div class="col-lg-5 brand-panel">
+        <div>
+            <span class="brand-badge">VitaCore Klinik • v2026</span>
+            <h1 class="h3 fw-bold mt-4 mb-3">Akıllı Klinik &amp; Randevu Operasyon Merkezi</h1>
+            <p class="text-white-50 mb-4" style="color: rgba(255,255,255,0.88) !important;">
+                Gerçek zamanlı poliklinik yoğunluk analizi, tahmini bekleme süresi ve çakışma önleyici randevu yönetimi tek bir merkezde.
+            </p>
+            <ul class="list-unstyled small d-grid gap-2">
+                <li>• <strong>Başhekim (admin):</strong> <code>bashekim</code> / <code>123456</code></li>
+                <li>• <strong>Danışma (danisma):</strong> <code>danisma1</code> / <code>123456</code></li>
+                <li>• <strong>Doktor (doktor):</strong> <code>dr.elif</code> / <code>123456</code></li>
+            </ul>
+        </div>
+
+        <div class="pt-4 border-top border-white border-opacity-25">
+            <div class="small fw-semibold mb-2">Doğrudan Modül Bağlantıları</div>
+            <div class="d-flex flex-wrap gap-2 quick-links">
+                <a href="dashboard.html" class="btn btn-sm btn-light text-dark fw-medium">Ana Panel</a>
+                <a href="hastalar.html" class="btn btn-sm btn-outline-light">Hastalar</a>
+                <a href="randevular.html" class="btn btn-sm btn-outline-light">Randevular</a>
+                <a href="muayene.html" class="btn btn-sm btn-outline-light">Muayene</a>
+                <a href="yonetim.html" class="btn btn-sm btn-outline-light">Yönetim</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ Giriş Formu -->
+    <div class="col-lg-7 form-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="h4 fw-bold text-dark mb-1">Sisteme Giriş Yap</h2>
+                <p class="text-muted small mb-0">Rolünüze uygun yetkilerle devam etmek için bilgilerinizi girin.</p>
+            </div>
+            <span class="badge text-bg-light border text-secondary">PHP PDO + MySQL</span>
+        </div>
+
+        <div id="uyariKutusu" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+            <div class="mb-3">
+                <label for="kullanici_adi" class="form-label fw-semibold">Kullanıcı Adı <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="kullanici_adi" name="kullanici_adi" placeholder="Örn: bashekim veya danisma1" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="sifre" class="form-label fw-semibold">Şifre <span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <input type="password" class="form-control form-control-lg" id="sifre" name="sifre" placeholder="Şifrenizi girin" required>
+                    <button class="btn btn-outline-secondary" type="button" id="sifreGosterBtn">Göster</button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="rol" class="form-label fw-semibold">Giriş Rolü (İsteğe Bağlı Filtre)</label>
+                <select class="form-select" id="rol" name="rol">
+                    <option value="">Otomatik Rol Algıla</option>
+                    <option value="admin">Başhekim / Yönetici (admin)</option>
+                    <option value="danisma">Danışma / Sekreter (danisma)</option>
+                    <option value="doktor">Doktor (doktor)</option>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2 mb-4">
+                <button type="submit" class="btn btn-vitacore flex-grow-1">Giriş Yap</button>
+                <button type="reset" class="btn btn-outline-secondary px-4" id="temizleBtn">Temizle</button>
+            </div>
+
+            <div class="border-top pt-3">
+                <div class="small text-muted mb-2">Hızlı Test Doldurma:</div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="hizliDoldur('bashekim', '123456', 'admin')">Başhekim Doldur</button>
+                    <button type="button" class="btn btn-sm btn-outline-teal" style="border-color:#0f766e;color:#0f766e;" onclick="hizliDoldur('danisma1', '123456', 'danisma')">Danışma Doldur</button>
+                    <button type="button" class="btn btn-sm btn-outline-dark" onclick="hizliDoldur('dr.elif', '123456', 'doktor')">Doktor Doldur</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const loginForm = document.getElementById('loginForm');
+const uyariKutusu = document.getElementById('uyariKutusu');
+const sifreInput = document.getElementById('sifre');
+const sifreGosterBtn = document.getElementById('sifreGosterBtn');
+
+function uyariGoster(mesaj) {
+    uyariKutusu.textContent = mesaj;
+    uyariKutusu.classList.remove('d-none');
+}
+
+function uyariGizle() {
+    uyariKutusu.classList.add('d-none');
+    uyariKutusu.textContent = '';
+}
+
+function hizliDoldur(kAdi, sifre, rol) {
+    document.getElementById('kullanici_adi').value = kAdi;
+    document.getElementById('sifre').value = sifre;
+    document.getElementById('rol').value = rol;
+    uyariGizle();
+}
+
+sifreGosterBtn.addEventListener('click', () => {
+    const gizliMi = sifreInput.type === 'password';
+    sifreInput.type = gizliMi ? 'text' : 'password';
+    sifreGosterBtn.textContent = gizliMi ? 'Gizle' : 'Göster';
+});
+
+document.getElementById('temizleBtn').addEventListener('click', () => {
+    sifreInput.type = 'password';
+    sifreGosterBtn.textContent = 'Göster';
+    uyariGizle();
+});
+
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    uyariGizle();
+
+    const kullanici_adi = document.getElementById('kullanici_adi').value.trim();
+    const sifre = sifreInput.value;
+    const rol = document.getElementById('rol').value;
+
+    if (!kullanici_adi || !sifre) {
+        uyariGoster('Lütfen kullanıcı adı ve şifre alanlarını doldurun.');
+        return;
+    }
+
+    try {
+        const response = await fetch('../api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kullanici_adi, sifre, rol })
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            uyariGoster(result.message || 'Giriş başarısız.');
+            return;
+        }
+
+        localStorage.setItem('vitacore_user', JSON.stringify(result.data));
+        window.location.href = 'dashboard.html';
+    } catch (err) {
+        uyariGoster('Sunucuya bağlanılamadı. XAMPP Apache/MySQL servislerinin açık olduğundan emin olun.');
+    }
+});
+</script>
+</body>
+</html>

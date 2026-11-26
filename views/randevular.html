@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCore Klinik | Randevu, Akıllı Sıra &amp; Boş Slotlar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg vc-navbar">
+    <div class="container-fluid px-4">
+        <a class="vc-brand-mark" href="index.html">
+            <span class="vc-brand-pill">VC</span>
+            <span>VitaCore Klinik</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vcNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="vcNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
+                <li class="nav-item"><a class="vc-nav-link" href="dashboard.html">Genel Panel</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="hastalar.html">Hastalar</a></li>
+                <li class="nav-item"><a class="vc-nav-link active" href="randevular.html">Randevular</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="muayene.html">Muayene</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span id="aktifKullaniciRozet" class="badge rounded-pill text-bg-light border px-3 py-2">Misafir / Oturum Açılmadı</span>
+                <a href="login.html" id="girisCikisBtn" class="btn btn-sm btn-outline-secondary">Giriş / Çıkış</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Randevu, Akıllı Sıra &amp; İptal Slot Yönetimi</h1>
+            <p class="text-muted mb-0">Çakışma önleme, tahmini bekleme süresi (dk) ve iptal edilen saatlerin uygun slot olarak önerilmesi</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="hastalar.html" class="btn btn-outline-primary">← Hastalar</a>
+            <a href="muayene.html" class="btn btn-outline-success">Muayene Ekranı →</a>
+        </div>
+    </div>
+
+    <div id="mesajKutusu" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- Sol: Randevu Oluşturma Formu & Akıllı Kart -->
+        <div class="col-lg-5">
+            <div class="vc-card p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Yeni Randevu Oluştur</h2>
+                <form id="randevuForm" novalidate>
+                    <div class="mb-3">
+                        <label for="hasta_id" class="form-label fw-semibold">Hasta <span class="text-danger">*</span></label>
+                        <select id="hasta_id" class="form-select" required>
+                            <option value="">Hasta seçiniz...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="poliklinik_id" class="form-label fw-semibold">Poliklinik <span class="text-danger">*</span></label>
+                        <select id="poliklinik_id" class="form-select" required>
+                            <option value="">Poliklinik seçiniz...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="doktor_id" class="form-label fw-semibold">Doktor <span class="text-danger">*</span></label>
+                        <select id="doktor_id" class="form-select" disabled required>
+                            <option value="">Önce poliklinik seçiniz...</option>
+                        </select>
+                        <div class="form-text">Poliklinik seçilmeden doktor listesi aktif olmaz.</div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label for="randevu_tarihi" class="form-label fw-semibold">Randevu Tarihi <span class="text-danger">*</span></label>
+                            <input type="date" id="randevu_tarihi" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="randevu_saati" class="form-label fw-semibold">Randevu Saati <span class="text-danger">*</span></label>
+                            <select id="randevu_saati" class="form-select" required>
+                                <option value="">Saat seçiniz...</option>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="notlar" class="form-label fw-semibold">Notlar</label>
+                        <input type="text" id="notlar" class="form-control" maxlength="255" placeholder="Kısa danışma/randevu notu...">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" style="background:#0f766e;border-color:#0f766e;">
+                        Randevu Oluştur
+                    </button>
+                </form>
+            </div>
+
+            <!-- Akıllı Bilgi & Boş Slot Öneri Kartı -->
+            <div class="vc-card p-4" style="border-left: 5px solid #0284c7;">
+                <h3 class="h6 fw-bold mb-2">Akıllı Sıra &amp; İptal Slot Önerisi</h3>
+                <div class="small text-muted mb-2">Seçilen doktor ve tarihe göre hesaplanır:</div>
+                <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-3">
+                    <div>
+                        <div class="small text-muted">Sıradaki Tahmini Bekleme Süresi</div>
+                        <div id="anlikBeklemeDeger" class="h5 fw-bold text-primary mb-0">0 dk</div>
+                    </div>
+                    <span id="anlikBekleyenRozet" class="badge text-bg-secondary">0 Bekleyen</span>
+                </div>
+
+                <div class="small fw-semibold mb-2">İptal Edilen / Uygun Saat Slotları:</div>
+                <div id="bosSlotListesi" class="d-flex flex-wrap gap-2">
+                    <span class="text-muted small">Doktor seçildiğinde iptalden boşa çıkan saatler burada listelenir.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ: Filtreler ve Randevular Tablosu -->
+        <div class="col-lg-7">
+            <div class="vc-card p-4">
+                <h2 class="h5 fw-bold mb-3">Randevu Listesi &amp; Durum Akışı</h2>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4">
+                        <label for="filtre_tarih" class="form-label small fw-semibold mb-1">Tarih Filtresi</label>
+                        <input type="date" id="filtre_tarih" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="filtre_poliklinik" class="form-label small fw-semibold mb-1">Poliklinik</label>
+                        <select id="filtre_poliklinik" class="form-select form-select-sm">
+                            <option value="">Tümü</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="filtre_durum" class="form-label small fw-semibold mb-1">Durum</label>
+                        <select id="filtre_durum" class="form-select form-select-sm">
+                            <option value="tumu">Tümü</option>
+                            <option value="bekliyor">Bekliyor</option>
+                            <option value="muayenede">Muayenede</option>
+                            <option value="tamamlandi">Tamamlandı</option>
+                            <option value="iptal">İptal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Tarih</th>
+                                <th>Saat</th>
+                                <th>Hasta</th>
+                                <th>Poliklinik / Doktor</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="randevuTablosu">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Randevular yükleniyor...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let tumDoktorlar = [];
+const mesajKutusu = document.getElementById('mesajKutusu');
+const poliklinikSelect = document.getElementById('poliklinik_id');
+const doktorSelect = document.getElementById('doktor_id');
+const tarihInput = document.getElementById('randevu_tarihi');
+const saatSelect = document.getElementById('randevu_saati');
+
+function oturumBilgisiniGoster() {
+    const raw = localStorage.getItem('vitacore_user');
+    const rozet = document.getElementById('aktifKullaniciRozet');
+    const btn = document.getElementById('girisCikisBtn');
+    if (!raw) {
+        rozet.textContent = 'Misafir / Oturum Açılmadı';
+        btn.textContent = 'Giriş Yap';
+        btn.href = 'login.html';
+        return;
+    }
+    try {
+        const u = JSON.parse(raw);
+        rozet.textContent = `${u.ad_soyad || u.kullanici_adi} (${u.rol})`;
+        btn.textContent = 'Çıkış Yap';
+        btn.href = 'login.html';
+        btn.onclick = () => localStorage.removeItem('vitacore_user');
+    } catch {}
+}
+
+function mesajGoster(tip, metin) {
+    mesajKutusu.className = `alert alert-${tip}`;
+    mesajKutusu.textContent = metin;
+    mesajKutusu.classList.remove('d-none');
+}
+
+function mesajGizle() {
+    mesajKutusu.classList.add('d-none');
+}
+
+function durumRozetiHtml(durum) {
+    const map = {
+        bekliyor: ['badge-bekliyor', 'Bekliyor'],
+        muayenede: ['badge-muayenede', 'Muayenede'],
+        tamamlandi: ['badge-tamamlandi', 'Tamamlandı'],
+        iptal: ['badge-iptal', 'İptal']
+    };
+    const [cls, label] = map[durum] || ['bg-secondary text-white', durum];
+    return `<span class="badge rounded-pill px-2 py-1 ${cls}">${label}</span>`;
+}
+
+function slotSec(saat) {
+    saatSelect.value = saat;
+    mesajGoster('info', `İptalden boşa çıkan ${saat} saati seçildi. Randevu Oluştur butonuna basarak onaylayabilirsiniz.`);
+}
+
+async function secimVerileriniYukle() {
+    const bugun = new Date().toISOString().slice(0, 10);
+    tarihInput.value = bugun;
+    document.getElementById('filtre_tarih').value = bugun;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const onSeciliHastaId = urlParams.get('hasta_id');
+
+    const [hastaRes, pdRes] = await Promise.all([
+        fetch('../api/hasta_listele.php'),
+        fetch('../api/poliklinik_doktor_listele.php').catch(() => null)
+    ]);
+
+    const hastaJson = await hastaRes.json();
+    const hastaSelect = document.getElementById('hasta_id');
+    if (hastaJson.ok && Array.isArray(hastaJson.data)) {
+        hastaSelect.innerHTML = '<option value="">Hasta seçiniz...</option>' +
+            hastaJson.data.map(h => `<option value="${h.id}">${h.ad} ${h.soyad} (${h.tc_no})</option>`).join('');
+        if (onSeciliHastaId) {
+            hastaSelect.value = onSeciliHastaId;
+        }
+    }
+
+    if (pdRes && pdRes.ok) {
+        const pdJson = await pdRes.json();
+        if (pdJson.ok && pdJson.data) {
+            const poliklinikler = pdJson.data.poliklinikler || [];
+            tumDoktorlar = pdJson.data.doktorlar || [];
+
+            poliklinikSelect.innerHTML = '<option value="">Poliklinik seçiniz...</option>' +
+                poliklinikler.map(p => `<option value="${p.id}">${p.ad} (${p.konum})</option>`).join('');
+
+            const filtrePol = document.getElementById('filtre_poliklinik');
+            filtrePol.innerHTML = '<option value="">Tümü</option>' +
+                poliklinikler.map(p => `<option value="${p.id}">${p.ad}</option>`).join('');
+        }
+    }
+}
+
+function doktorlariGuncelle() {
+    const pId = Number(poliklinikSelect.value);
+    if (!pId) {
+        doktorSelect.innerHTML = '<option value="">Önce poliklinik seçiniz...</option>';
+        doktorSelect.disabled = true;
+        return;
+    }
+
+    const uygunDoktorlar = tumDoktorlar.filter(d => Number(d.poliklinik_id) === pId);
+    doktorSelect.disabled = false;
+    doktorSelect.innerHTML = '<option value="">Doktor seçiniz...</option>' +
+        uygunDoktorlar.map(d => `<option value="${d.id}">${d.unvan} ${d.ad_soyad}</option>`).join('');
+}
+
+async function randevulariYukle() {
+    const fTarih = document.getElementById('filtre_tarih').value;
+    const fPol = document.getElementById('filtre_poliklinik').value;
+    const fDurum = document.getElementById('filtre_durum').value;
+    const seciliDoktor = doktorSelect.value;
+    const seciliTarih = tarihInput.value || fTarih;
+
+    const params = new URLSearchParams();
+    if (fTarih) params.set('tarih', fTarih);
+    if (fPol) params.set('poliklinik_id', fPol);
+    if (fDurum) params.set('durum', fDurum);
+    if (seciliDoktor) params.set('doktor_id', seciliDoktor);
+    if (seciliTarih && !fTarih) params.set('tarih', seciliTarih);
+
+    try {
+        const res = await fetch(`../api/randevu_listele.php?${params.toString()}`);
+        const json = await res.json();
+
+        if (!json.ok || !json.data) {
+            document.getElementById('randevuTablosu').innerHTML =
+                '<tr><td colspan="7" class="text-center text-danger py-4">Randevular alınamadı.</td></tr>';
+            return;
+        }
+
+        const { randevular, bekleyen_sayisi, tahmini_bekleme_dk, bos_slotlar } = json.data;
+
+        document.getElementById('anlikBeklemeDeger').textContent = `${tahmini_bekleme_dk ?? 0} dk`;
+        document.getElementById('anlikBekleyenRozet').textContent = `${bekleyen_sayisi ?? 0} Bekleyen`;
+
+        const slotDiv = document.getElementById('bosSlotListesi');
+        if (!seciliDoktor) {
+            slotDiv.innerHTML = '<span class="text-muted small">Doktor seçildiğinde iptalden boşa çıkan saatler burada listelenir.</span>';
+        } else if (!bos_slotlar || bos_slotlar.length === 0) {
+            slotDiv.innerHTML = '<span class="text-muted small">Seçilen doktor ve tarihte iptalden boşa çıkan ek slot bulunmuyor.</span>';
+        } else {
+            slotDiv.innerHTML = bos_slotlar.map(saat =>
+                `<button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="slotSec('${saat}')">${saat} (Uygun Slot)</button>`
+            ).join('');
+        }
+
+        const tbody = document.getElementById('randevuTablosu');
+        if (!randevular || randevular.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Seçili filtrelere uygun randevu bulunamadı.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = randevular.map(r => `
+            <tr>
+                <td>#${r.id}</td>
+                <td>${r.randevu_tarihi}</td>
+                <td class="fw-semibold">${String(r.randevu_saati).slice(0, 5)}</td>
+                <td class="fw-semibold">${r.hasta_adi}<div class="small text-muted">${r.tc_no}</div></td>
+                <td>${r.poliklinik_adi}<div class="small text-muted">${r.doktor_adi}</div></td>
+                <td>${durumRozetiHtml(r.durum)}</td>
+                <td>
+                    <div class="d-flex flex-wrap gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="durumGuncelle(${r.id}, 'muayenede')">Muayeneye Al</button>
+                        <a href="muayene.html?randevu_id=${r.id}" class="btn btn-sm btn-outline-success">Muayene Ekranına Geç</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="durumGuncelle(${r.id}, 'iptal')">İptal Et</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    } catch {
+        document.getElementById('randevuTablosu').innerHTML =
+            '<tr><td colspan="7" class="text-center text-danger py-4">Sunucu bağlantı hatası oluştu.</td></tr>';
+    }
+}
+
+async function durumGuncelle(randevuId, durum) {
+    mesajGizle();
+    try {
+        const res = await fetch('../api/randevu_durum.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ randevu_id: randevuId, durum })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+            mesajGoster('danger', json.message || 'Durum güncellenemedi.');
+            return;
+        }
+        mesajGoster('success', json.message);
+        await randevulariYukle();
+    } catch {
+        mesajGoster('danger', 'Durum güncellenirken sunucu hatası oluştu.');
+    }
+}
+
+document.getElementById('randevuForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    mesajGizle();
+
+    const payload = {
+        hasta_id: document.getElementById('hasta_id').value,
+        doktor_id: doktorSelect.value,
+        randevu_tarihi: tarihInput.value,
+        randevu_saati: saatSelect.value,
+        notlar: document.getElementById('notlar').value.trim()
+    };
+
+    if (!payload.hasta_id || !poliklinikSelect.value || !payload.doktor_id || !payload.randevu_tarihi || !payload.randevu_saati) {
+        mesajGoster('danger', 'Lütfen hasta, poliklinik, doktor, tarih ve saat seçimlerini eksiksiz yapın.');
+        return;
+    }
+
+    try {
+        const res = await fetch('../api/randevu_ekle.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+            mesajGoster('danger', json.message || 'Randevu oluşturulamadı.');
+            return;
+        }
+        mesajGoster('success', json.message);
+        document.getElementById('notlar').value = '';
+        await randevulariYukle();
+    } catch {
+        mesajGoster('danger', 'Randevu kaydedilirken bağlantı hatası oluştu.');
+    }
+});
+
+poliklinikSelect.addEventListener('change', () => {
+    doktorlariGuncelle();
+    randevulariYukle();
+});
+doktorSelect.addEventListener('change', randevulariYukle);
+tarihInput.addEventListener('change', randevulariYukle);
+document.getElementById('filtre_tarih').addEventListener('change', randevulariYukle);
+document.getElementById('filtre_poliklinik').addEventListener('change', randevulariYukle);
+document.getElementById('filtre_durum').addEventListener('change', randevulariYukle);
+
+oturumBilgisiniGoster();
+secimVerileriniYukle().then(() => randevulariYukle());
+</script>
+</body>
+</html>

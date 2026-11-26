@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCore Klinik | Ana Ekran</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+    <style>
+        .vc-hero-slide {
+            min-height: 310px;
+            border-radius: 16px;
+            padding: 32px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+        }
+        .vc-slide-1 {
+            background-image: linear-gradient(105deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 118, 110, 0.72) 100%),
+                              url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80');
+        }
+        .vc-slide-2 {
+            background-image: linear-gradient(105deg, rgba(15, 23, 42, 0.84) 0%, rgba(2, 132, 199, 0.72) 100%),
+                              url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1400&q=80');
+        }
+        .vc-slide-3 {
+            background-image: linear-gradient(105deg, rgba(15, 23, 42, 0.84) 0%, rgba(21, 128, 61, 0.72) 100%),
+                              url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=80');
+        }
+        .vc-doctor-avatar {
+            height: 155px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .vc-media-thumb {
+            height: 145px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+        .vc-media-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vc-news-card {
+            border: 1px solid var(--vc-border, #e2e8f0);
+            border-left: 4px solid #0f766e;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 16px;
+            height: 100%;
+        }
+        .vc-achievement-card {
+            border: 1px solid var(--vc-border, #e2e8f0);
+            border-radius: 12px;
+            background: #f8fafc;
+            padding: 16px;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg vc-navbar">
+    <div class="container-fluid px-4">
+        <a class="vc-brand-mark" href="index.html">
+            <span class="vc-brand-pill">VC</span>
+            <span>VitaCore Klinik</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vcNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="vcNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
+                <li class="nav-item"><a class="vc-nav-link" href="dashboard.html">Genel Panel</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="hastalar.html">Hastalar</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="randevular.html">Randevular</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="muayene.html">Muayene</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span id="aktifKullaniciRozet" class="badge rounded-pill text-bg-light border px-3 py-2">Misafir / Oturum Açılmadı</span>
+                <a href="login.html" id="girisCikisBtn" class="btn btn-sm btn-outline-secondary">Giriş / Çıkış</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+    <!-- Üst Başlık ve Hızlı Eylemler -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">VitaCore Klinik</h1>
+            <p class="text-muted mb-0">Hasta karşılama, hekim kadrosu, klinik başarılar, sağlık rehberi ve duyuru portalı</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="randevular.html" class="btn btn-primary" style="background:#0f766e;border-color:#0f766e;">Randevu Al / Yönet</a>
+            <a href="dashboard.html" class="btn btn-outline-primary">Genel Panel</a>
+            <a href="hastalar.html" class="btn btn-outline-secondary">Hasta Kayıt</a>
+        </div>
+    </div>
+
+    <!-- Üst Bölüm: Görsel Slayt Alanı + Hastane Bilgileri -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="vc-card p-3 h-100">
+                <div id="klinikCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#klinikCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#klinikCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#klinikCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="vc-hero-slide vc-slide-1">
+                                <div style="max-width: 560px;">
+                                    <span class="badge rounded-pill bg-light text-dark mb-2 px-3 py-2">Sağlık &amp; Klinik Hizmetleri</span>
+                                    <h2 class="h2 fw-bold mb-2">Güvenilir Hekim Kadrosu ve Modern Klinik Alanlar</h2>
+                                    <p class="mb-3 opacity-90">
+                                        Hasta kabulden muayene, tanı ve reçete takibine kadar düzenli, hızlı ve şeffaf sağlık hizmeti sunuyoruz.
+                                    </p>
+                                    <a href="randevular.html" class="btn btn-light fw-semibold text-dark">Randevu Ekranına Git</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="vc-hero-slide vc-slide-2">
+                                <div style="max-width: 560px;">
+                                    <span class="badge rounded-pill bg-light text-dark mb-2 px-3 py-2">Akıllı Randevu &amp; Sıra</span>
+                                    <h2 class="h2 fw-bold mb-2">Çakışmasız Randevu ve Boşalan Saat Önerileri</h2>
+                                    <p class="mb-3 opacity-90">
+                                        İptal edilen randevu saatleri otomatik olarak uygun slot olarak öne çıkarılır; bekleme süresi öngörülebilir kalır.
+                                    </p>
+                                    <a href="dashboard.html" class="btn btn-light fw-semibold text-dark">Genel Paneli İncele</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="vc-hero-slide vc-slide-3">
+                                <div style="max-width: 560px;">
+                                    <span class="badge rounded-pill bg-light text-dark mb-2 px-3 py-2">Dijital Hasta Dosyası</span>
+                                    <h2 class="h2 fw-bold mb-2">Geçmiş Muayeneler, Tanılar ve Reçeteler Tek Yerde</h2>
+                                    <p class="mb-3 opacity-90">
+                                        Hekimlerimiz hastanın önceki başvurularını ve tanı geçmişini tek ekrandan görüntüleyerek kesintisiz takip sağlar.
+                                    </p>
+                                    <a href="muayene.html" class="btn btn-light fw-semibold text-dark">Muayene Ekranını Aç</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#klinikCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#klinikCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="vc-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="badge text-bg-light border mb-2">Hastane Bilgileri</span>
+                    <h2 class="h5 fw-bold mb-3">VitaCore Klinik Hakkında</h2>
+                    <p class="text-muted small mb-3">
+                        Merkez yerleşkemizde uzman hekimlerimiz, danışma ekibimiz ve düzenli poliklinik akışımızla hastalarımıza konforlu sağlık hizmeti sunuyoruz.
+                    </p>
+                    <ul class="list-group list-group-flush small mb-3">
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Çalışma Saatleri</span>
+                            <span class="fw-semibold">08:30 – 17:30</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Poliklinikler</span>
+                            <span class="fw-semibold">Dahiliye, Kardiyoloji, Göz</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Danışma Hattı</span>
+                            <span class="fw-semibold">0216 440 12 00</span>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span class="text-muted">Konum</span>
+                            <span class="fw-semibold">A Blok / Merkez Yerleşke</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="d-grid gap-2">
+                    <a href="hastalar.html" class="btn btn-outline-primary btn-sm fw-semibold">Yeni Hasta Kaydı Oluştur</a>
+                    <a href="yonetim.html" class="btn btn-outline-secondary btn-sm fw-semibold">Poliklinik &amp; Doktor Yönetimi</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hekim Kadromuz Bölümü -->
+    <section class="vc-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">Hekim Kadromuz &amp; Uzmanlık Alanları</h2>
+                <small class="text-muted">Klinik birimlerimizde görev yapan uzman hekimlerimiz</small>
+            </div>
+            <a href="yonetim.html" class="btn btn-sm btn-outline-primary">Doktor Listesini Yönet →</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-doctor-avatar mb-3" style="background:#e6f4f1;">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+                             alt="Uzm. Dr. Elif Kaya"
+                             class="w-100 h-100 rounded-3"
+                             style="object-fit:cover;object-position:top;"
+                             onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-success\'>Uzm. Dr. Elif Kaya</span>';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Dahiliye</span>
+                    <h3 class="h6 fw-bold mb-1">Uzm. Dr. Elif Kaya</h3>
+                    <p class="small text-muted mb-2">İç hastalıkları, genel sağlık kontrolü, metabolik değerlendirme ve kronik takip.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-success">Randevu Al</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-doctor-avatar mb-3" style="background:#e0f2fe;">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+                             alt="Doç. Dr. Kerem Demir"
+                             class="w-100 h-100 rounded-3"
+                             style="object-fit:cover;object-position:top;"
+                             onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-primary\'>Doç. Dr. Kerem Demir</span>';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Kardiyoloji</span>
+                    <h3 class="h6 fw-bold mb-1">Doç. Dr. Kerem Demir</h3>
+                    <p class="small text-muted mb-2">Kalp ve damar sağlığı, tansiyon izlemi, ritim kontrolü ve önleyici kardiyoloji.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-primary">Randevu Al</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-doctor-avatar mb-3" style="background:#fef3c7;">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=600&q=80"
+                             alt="Op. Dr. Selin Arslan"
+                             class="w-100 h-100 rounded-3"
+                             style="object-fit:cover;object-position:top;"
+                             onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'fw-bold text-warning\'>Op. Dr. Selin Arslan</span>';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Göz Hastalıkları</span>
+                    <h3 class="h6 fw-bold mb-1">Op. Dr. Selin Arslan</h3>
+                    <p class="small text-muted mb-2">Göz sağlığı muayenesi, görme keskinliği kontrolü ve düzenli göz taramaları.</p>
+                    <a href="randevular.html" class="btn btn-sm btn-outline-secondary">Randevu Al</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hastane Haberleri & Güncel Duyurular Bölümü -->
+    <section class="vc-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">Hastane Haberleri &amp; Güncel Duyurular</h2>
+                <small class="text-muted">Sağlık bilgilendirmeleri ve klinik hizmet duyuruları</small>
+            </div>
+            <a href="dashboard.html" class="btn btn-sm btn-outline-secondary">Genel Paneli Aç →</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="vc-news-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge text-bg-light border">Duyuru</span>
+                        <small class="text-muted">Güncel</small>
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Mevsimsel Kontrol &amp; Check-Up Bilgilendirmesi</h3>
+                    <p class="small text-muted mb-0">
+                        Mevsim geçişlerinde düzenli tansiyon ve genel dahiliye kontrolü için polikliniklerimizden randevu alabilirsiniz.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="vc-news-card" style="border-left-color:#0284c7;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge text-bg-light border">Hizmet Bilgisi</span>
+                        <small class="text-muted">Aktif</small>
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">İptal Edilen Saatler Boş Slot Olarak Öne Çıkıyor</h3>
+                    <p class="small text-muted mb-0">
+                        Randevu iptallerinde oluşan boş saatler ilgili hekim ve tarih ekranında hızlıca seçilebilecek şekilde listelenir.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="vc-news-card" style="border-left-color:#16a34a;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge text-bg-light border">Sağlık Rehberi</span>
+                        <small class="text-muted">Bilgi</small>
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Düzenli Muayene Geçmişi ile Güvenli Takip</h3>
+                    <p class="small text-muted mb-0">
+                        Önceki muayene kayıtları, tanılar ve reçete notları hekimlerimiz tarafından sistem üzerinden düzenli takip edilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Günümüzdeki Yaygın Hastalıklar & Bilgilendirme -->
+    <section class="vc-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">Günümüzdeki Yaygın Hastalıklar &amp; Sağlık Rehberi</h2>
+                <small class="text-muted">Günlük yaşamda sık karşılaşılan durumlar ve erken kontrol bilgilendirmeleri</small>
+            </div>
+            <a href="randevular.html" class="btn btn-sm btn-outline-primary">Poliklinik Randevusu Al →</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80"
+                             alt="Mevsimsel Solunum ve Bağışıklık Takibi"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Dahiliye &amp; Bağışıklık</span>
+                    <h3 class="h6 fw-bold mb-1">Mevsimsel Enfeksiyonlar &amp; Halsizlik</h3>
+                    <p class="small text-muted mb-0">
+                        Ani hava değişimlerinde görülen boğaz ağrısı, yorgunluk ve vitamin eksikliklerinde erken dahiliye muayenesi iyileşme sürecini hızlandırır.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2a151?auto=format&fit=crop&w=800&q=80"
+                             alt="Hipertansiyon ve Kalp Damar Sağlığı"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Kardiyoloji</span>
+                    <h3 class="h6 fw-bold mb-1">Hipertansiyon &amp; Kardiyometabolik Riskler</h3>
+                    <p class="small text-muted mb-0">
+                        Stres, düzensiz uyku ve hareketsiz yaşamla artan tansiyon ve ritim dalgalanmalarında düzenli ölçüm ve uzman kontrolü önemlidir.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+                             alt="Ekran Yorgunluğu ve Göz Sağlığı"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <span class="badge text-bg-light border mb-1">Göz Hastalıkları</span>
+                    <h3 class="h6 fw-bold mb-1">Dijital Ekran Yorgunluğu &amp; Göz Kuruluğu</h3>
+                    <p class="small text-muted mb-0">
+                        Uzun süreli bilgisayar ve telefon kullanımına bağlı göz kuruluğu, bulanık görme ve baş ağrısı için düzenli göz muayenesi önerilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Klinik Başarıları & Gerçekleştirilen Operasyonlar -->
+    <section class="vc-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">Klinik Başarılarımız &amp; Gerçekleştirilen İşlemler</h2>
+                <small class="text-muted">Uzman hekimlerimiz tarafından kliniğimizde başarıyla yürütülen tıbbi uygulamalar</small>
+            </div>
+            <a href="muayene.html" class="btn btn-sm btn-outline-success">Muayene Kayıtlarını Gör →</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="vc-achievement-card">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle mb-2">Kardiyoloji Başarısı</span>
+                    <h3 class="h6 fw-bold mb-1">Erken Ritm &amp; Tansiyon Regülasyonu</h3>
+                    <p class="small text-muted mb-2">
+                        Doç. Dr. Kerem Demir ve ekibi tarafından yürütülen kapsamlı kardiyolojik değerlendirmelerle çok sayıda hastada tansiyon ve ritim dengesi güvenli şekilde sağlandı.
+                    </p>
+                    <small class="fw-semibold text-dark">Sonuç: Hızlı taburculuk ve düzenli izlem</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="vc-achievement-card">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2">Dahiliye Başarısı</span>
+                    <h3 class="h6 fw-bold mb-1">Kapsamlı Metabolik &amp; Check-Up Tanısı</h3>
+                    <p class="small text-muted mb-2">
+                        Uzm. Dr. Elif Kaya tarafından gerçekleştirilen detaylı iç hastalıkları muayeneleriyle vitamin, tiroid ve kan parametrelerindeki eksiklikler erken aşamada tespit edilip tedaviye alındı.
+                    </p>
+                    <small class="fw-semibold text-dark">Sonuç: Kişiye özel takip ve yaşam planı</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="vc-achievement-card">
+                    <span class="badge bg-warning-subtle text-dark border border-warning-subtle mb-2">Göz Sağlığı Başarısı</span>
+                    <h3 class="h6 fw-bold mb-1">Mikroskobik Göz &amp; Görme Operasyonları</h3>
+                    <p class="small text-muted mb-2">
+                        Op. Dr. Selin Arslan tarafından kliniğimizde gerçekleştirilen göz muayenesi ve ön segment/görme müdahaleleri yüksek hasta memnuniyeti ve sorunsuz iyileşme süreciyle tamamlandı.
+                    </p>
+                    <small class="fw-semibold text-dark">Sonuç: Yüksek görme konforu ve net takip</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İlaç Rehberi & Reçete Bilgilendirmesi -->
+    <section class="vc-card p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 fw-bold mb-0">İlaç Kullanımı &amp; Reçete Bilgilendirme Alanı</h2>
+                <small class="text-muted">Güvenli ilaç kullanımı, tedavi uyumu ve reçete takip esasları</small>
+            </div>
+            <a href="muayene.html" class="btn btn-sm btn-outline-secondary">Reçete &amp; Tanı Ekranı →</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+                             alt="Reçeteli Tedavi ve İlaç Düzeni"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Reçete Düzenine Uyum</h3>
+                    <p class="small text-muted mb-0">
+                        İlaçlar hekiminizin belirlediği saat ve sürede kullanılmalı; belirtiler azalsa bile doktor onayı olmadan tedavi erken bırakılmamalıdır.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=800&q=80"
+                             alt="Vitamin Takviyeleri ve Destek Ürünleri"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Vitamin &amp; Destek Ürünleri</h3>
+                    <p class="small text-muted mb-0">
+                        D vitamini, demir ve diğer destek ürünlerinde gereksiz veya aşırı kullanımdan kaçınmak için kan tetkikleriyle hekim önerisi esas alınmalıdır.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="border rounded-3 p-3 h-100 bg-white">
+                    <div class="vc-media-thumb mb-3">
+                        <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=800&q=80"
+                             alt="İlaç Etkileşimleri ve Saklama Koşulları"
+                             onerror="this.style.display='none';">
+                    </div>
+                    <h3 class="h6 fw-bold mb-1">Etkileşim &amp; Saklama Koşulları</h3>
+                    <p class="small text-muted mb-0">
+                        İlaçları nemden ve doğrudan güneşten koruyarak saklayın; kullandığınız diğer ilaçları muayene sırasında mutlaka doktorunuza bildirin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const raw = localStorage.getItem('vitacore_user');
+const rozet = document.getElementById('aktifKullaniciRozet');
+const btn = document.getElementById('girisCikisBtn');
+if (raw) {
+    try {
+        const u = JSON.parse(raw);
+        rozet.textContent = `${u.ad_soyad || u.kullanici_adi} (${u.rol})`;
+        btn.textContent = 'Çıkış Yap';
+        btn.href = 'login.html';
+        btn.onclick = () => localStorage.removeItem('vitacore_user');
+    } catch {}
+}
+</script>
+</body>
+</html>

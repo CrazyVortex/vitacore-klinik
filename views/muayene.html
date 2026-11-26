@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaCore Klinik | Muayene, Reçete &amp; Hasta Geçmişi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg vc-navbar">
+    <div class="container-fluid px-4">
+        <a class="vc-brand-mark" href="index.html">
+            <span class="vc-brand-pill">VC</span>
+            <span>VitaCore Klinik</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vcNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="vcNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-3">
+                <li class="nav-item"><a class="vc-nav-link" href="dashboard.html">Genel Panel</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="hastalar.html">Hastalar</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="randevular.html">Randevular</a></li>
+                <li class="nav-item"><a class="vc-nav-link active" href="muayene.html">Muayene</a></li>
+                <li class="nav-item"><a class="vc-nav-link" href="yonetim.html">Yönetim</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span id="aktifKullaniciRozet" class="badge rounded-pill text-bg-light border px-3 py-2">Misafir / Oturum Açılmadı</span>
+                <a href="login.html" id="girisCikisBtn" class="btn btn-sm btn-outline-secondary">Giriş / Çıkış</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container-fluid px-4 py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Muayene, Tanı, Reçete &amp; Hasta Geçmişi</h1>
+            <p class="text-muted mb-0">Klinik tanı/reçete girişi, otomatik randevu tamamlama ve geçmiş muayene kayıtları</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="randevular.html" class="btn btn-outline-primary">← Randevular</a>
+            <a href="dashboard.html" class="btn btn-outline-secondary">Genel Panel</a>
+        </div>
+    </div>
+
+    <div id="mesajKutusu" class="alert d-none" role="alert"></div>
+
+    <!-- Seçili Randevu & Hasta Bilgi Kartı -->
+    <div class="vc-card p-4 mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-5">
+                <label for="randevu_secim" class="form-label fw-semibold">Aktif Randevu Seçin <span class="text-danger">*</span></label>
+                <select id="randevu_secim" class="form-select">
+                    <option value="">Randevu seçiniz...</option>
+                </select>
+            </div>
+            <div class="col-lg-7">
+                <div id="hastaBilgiKarti" class="bg-light p-3 rounded-3 border">
+                    <div class="fw-bold text-dark" id="hbAdSoyad">Hasta seçilmedi</div>
+                    <div class="small text-muted mt-1" id="hbDetay">Bir randevu veya hasta seçtiğinizde T.C. No, poliklinik, doktor ve geçmiş kayıtlar burada görünür.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sol: Muayene & Reçete Formu -->
+        <div class="col-lg-6">
+            <div class="vc-card p-4">
+                <h2 class="h5 fw-bold mb-3">Muayene &amp; Reçete Kaydı</h2>
+                <form id="muayeneForm" novalidate>
+                    <div class="mb-3">
+                        <label for="sikayet" class="form-label fw-semibold">Şikayet <span class="text-danger">*</span></label>
+                        <textarea id="sikayet" class="form-control" rows="3" placeholder="Hastanın başvuru şikayeti..." required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tani" class="form-label fw-semibold">Tanı <span class="text-danger">*</span></label>
+                        <textarea id="tani" class="form-control" rows="3" placeholder="Klinik tanı / ön tanı..." required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="recete" class="form-label fw-semibold">Reçete &amp; Öneriler</label>
+                        <textarea id="recete" class="form-control" rows="3" placeholder="Yazılan ilaçlar, dozaj ve kontrol önerileri..."></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1 py-2 fw-semibold" style="background:#0f766e;border-color:#0f766e;">
+                            Muayeneyi Kaydet ve Tamamla
+                        </button>
+                        <button type="button" id="formTemizleBtn" class="btn btn-outline-secondary">Formu Temizle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sağ: Hastanın Geçmiş Muayeneleri -->
+        <div class="col-lg-6">
+            <div class="vc-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 fw-bold mb-0">Hastanın Geçmiş Muayeneleri</h2>
+                    <span id="gecmisSayaci" class="badge text-bg-light border">0 Kayıt</span>
+                </div>
+
+                <div id="gecmisListesi" class="d-grid gap-3">
+                    <div class="text-muted text-center py-4">Geçmiş muayene kayıtlarını görmek için bir randevu veya hasta seçin.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let randevuHaritasi = {};
+const randevuSecim = document.getElementById('randevu_secim');
+const mesajKutusu = document.getElementById('mesajKutusu');
+
+function oturumBilgisiniGoster() {
+    const raw = localStorage.getItem('vitacore_user');
+    const rozet = document.getElementById('aktifKullaniciRozet');
+    const btn = document.getElementById('girisCikisBtn');
+    if (!raw) {
+        rozet.textContent = 'Misafir / Oturum Açılmadı';
+        btn.textContent = 'Giriş Yap';
+        btn.href = 'login.html';
+        return;
+    }
+    try {
+        const u = JSON.parse(raw);
+        rozet.textContent = `${u.ad_soyad || u.kullanici_adi} (${u.rol})`;
+        btn.textContent = 'Çıkış Yap';
+        btn.href = 'login.html';
+        btn.onclick = () => localStorage.removeItem('vitacore_user');
+    } catch {}
+}
+
+function mesajGoster(tip, metin) {
+    mesajKutusu.className = `alert alert-${tip}`;
+    mesajKutusu.textContent = metin;
+    mesajKutusu.classList.remove('d-none');
+}
+
+function mesajGizle() {
+    mesajKutusu.classList.add('d-none');
+}
+
+async function gecmisiYukle(paramsObj) {
+    const query = new URLSearchParams(paramsObj).toString();
+    const gecmisDiv = document.getElementById('gecmisListesi');
+    const sayac = document.getElementById('gecmisSayaci');
+
+    try {
+        const res = await fetch(`../api/muayene_gecmis.php?${query}`);
+        const json = await res.json();
+
+        if (!json.ok || !json.data) {
+            gecmisDiv.innerHTML = `<div class="text-muted text-center py-4">${json.message || 'Geçmiş kaydı bulunamadı.'}</div>`;
+            sayac.textContent = '0 Kayıt';
+            return;
+        }
+
+        const { hasta, muayeneler } = json.data;
+        document.getElementById('hbAdSoyad').textContent = `${hasta.ad} ${hasta.soyad} (T.C.: ${hasta.tc_no})`;
+        document.getElementById('hbDetay').textContent =
+            `Doğum: ${hasta.dogum_tarihi} • Cinsiyet: ${hasta.cinsiyet} • Telefon: ${hasta.telefon} • Kan Grubu: ${hasta.kan_grubu || 'Belirtilmemiş'}`;
+
+        sayac.textContent = `${muayeneler.length} Kayıt`;
+
+        if (!muayeneler || muayeneler.length === 0) {
+            gecmisDiv.innerHTML = '<div class="text-muted text-center py-4">Bu hastaya ait kayıtlı geçmiş muayene bulunmuyor.</div>';
+            return;
+        }
+
+        gecmisDiv.innerHTML = muayeneler.map(m => `
+            <div class="p-3 rounded-3 border bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-dark">${m.poliklinik_adi} — ${m.doktor_adi}</span>
+                    <span class="badge text-bg-white border text-secondary">${m.randevu_tarihi} ${String(m.randevu_saati).slice(0, 5)}</span>
+                </div>
+                <div class="small mb-1"><strong>Şikayet:</strong> ${m.sikayet}</div>
+                <div class="small mb-1"><strong>Tanı:</strong> <span class="text-success fw-semibold">${m.tani}</span></div>
+                <div class="small text-muted"><strong>Reçete:</strong> ${m.recete || 'Reçete yazılmadı'}</div>
+            </div>
+        `).join('');
+    } catch {
+        gecmisDiv.innerHTML = '<div class="text-danger text-center py-4">Geçmiş verileri alınırken hata oluştu.</div>';
+    }
+}
+
+async function randevulariYukle() {
+    const params = new URLSearchParams(window.location.search);
+    const onSeciliRandevu = params.get('randevu_id');
+    const onSeciliHasta = params.get('hasta_id');
+
+    try {
+        const res = await fetch('../api/randevu_listele.php');
+        const json = await res.json();
+        if (json.ok && json.data && Array.isArray(json.data.randevular)) {
+            randevuHaritasi = {};
+            randevuSecim.innerHTML = '<option value="">Randevu seçiniz...</option>' +
+                json.data.randevular.map(r => {
+                    randevuHaritasi[r.id] = r;
+                    return `<option value="${r.id}">#${r.id} • ${r.hasta_adi} (${r.randevu_tarihi} ${String(r.randevu_saati).slice(0, 5)} - ${r.poliklinik_adi})</option>`;
+                }).join('');
+
+            if (onSeciliRandevu && randevuHaritasi[onSeciliRandevu]) {
+                randevuSecim.value = onSeciliRandevu;
+                const r = randevuHaritasi[onSeciliRandevu];
+                document.getElementById('hbAdSoyad').textContent = `${r.hasta_adi} (T.C.: ${r.tc_no}) • Randevu #${r.id}`;
+                document.getElementById('hbDetay').textContent = `${r.poliklinik_adi} — ${r.doktor_adi} (${r.randevu_tarihi} ${String(r.randevu_saati).slice(0, 5)})`;
+                await gecmisiYukle({ hasta_id: r.hasta_id });
+            } else if (onSeciliHasta) {
+                await gecmisiYukle({ hasta_id: onSeciliHasta });
+            }
+        }
+    } catch {
+        mesajGoster('danger', 'Randevu listesi yüklenemedi.');
+    }
+}
+
+randevuSecim.addEventListener('change', async () => {
+    const rId = randevuSecim.value;
+    if (!rId || !randevuHaritasi[rId]) return;
+    const r = randevuHaritasi[rId];
+    document.getElementById('hbAdSoyad').textContent = `${r.hasta_adi} (T.C.: ${r.tc_no}) • Randevu #${r.id}`;
+    document.getElementById('hbDetay').textContent = `${r.poliklinik_adi} — ${r.doktor_adi} (${r.randevu_tarihi} ${String(r.randevu_saati).slice(0, 5)})`;
+    await gecmisiYukle({ hasta_id: r.hasta_id });
+});
+
+document.getElementById('muayeneForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    mesajGizle();
+
+    const payload = {
+        randevu_id: randevuSecim.value,
+        sikayet: document.getElementById('sikayet').value.trim(),
+        tani: document.getElementById('tani').value.trim(),
+        recete: document.getElementById('recete').value.trim()
+    };
+
+    if (!payload.randevu_id || !payload.sikayet || !payload.tani) {
+        mesajGoster('danger', 'Lütfen aktif randevu seçin ve şikayet ile tanı alanlarını doldurun.');
+        return;
+    }
+
+    try {
+        const res = await fetch('../api/muayene_kaydet.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (!res.ok || !json.ok) {
+            mesajGoster('danger', json.message || 'Muayene kaydedilemedi.');
+            return;
+        }
+
+        mesajGoster('success', json.message);
+        document.getElementById('sikayet').value = '';
+        document.getElementById('tani').value = '';
+        document.getElementById('recete').value = '';
+
+        if (json.data && json.data.hasta_id) {
+            await gecmisiYukle({ hasta_id: json.data.hasta_id });
+        }
+    } catch {
+        mesajGoster('danger', 'Muayene kaydı sırasında sunucu hatası oluştu.');
+    }
+});
+
+document.getElementById('formTemizleBtn').addEventListener('click', () => {
+    document.getElementById('muayeneForm').reset();
+    mesajGizle();
+});
+
+oturumBilgisiniGoster();
+randevulariYukle();
+</script>
+</body>
+</html>
